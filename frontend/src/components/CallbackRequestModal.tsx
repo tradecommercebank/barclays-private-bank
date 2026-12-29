@@ -4,7 +4,7 @@ import { BRAND } from '../lib/brand';
 
 const TIME_SLOTS = ['Anytime', 'Morning 9–12', 'Afternoon 12–5', 'Evening 5–8'];
 
-/** Call-back request form. Demonstration only: nothing is transmitted or stored. */
+/** Call-back request form. /** Call-back request form. */: nothing is transmitted or stored. */
 export function CallbackForm({ onClose }: { onClose?: () => void }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');

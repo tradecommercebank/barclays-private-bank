@@ -99,6 +99,6 @@ export function EmptyState({ icon, title, message, action }: {
   );
 }
 
-export function DemoBanner() {
+export function DemoBanner() {if (!BRAND.demoNotice) return null;
   return <div className="demo-banner" role="note">{BRAND.demoNotice}</div>;
 }

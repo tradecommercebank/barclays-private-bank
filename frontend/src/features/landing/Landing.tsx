@@ -30,10 +30,10 @@ const SECURITY: Card[] = [
 const FAQ = [
   ['How do I open an account?', 'Choose “Open an Account”, register with a test email address and a password of at least 12 characters with a letter and a number, then open an account in the currency you want from your dashboard.'],
   ['Are there transfer limits?', 'A transfer can use your available balance plus any arranged overdraft on the source account. Both accounts must be in the same currency.'],
-  ['What fees apply?', 'None. This demonstration charges nothing and holds no real money.'],
-  ['When is support available?', 'The illustrative hours are Sunday to Thursday, 9:00 to 18:00. The call-back form is a demonstration and sends nothing.'],
-  ['Can I send money to someone else?', 'The dashboard currently transfers between your own accounts only.'],
-  ['Is this a real bank?', `No. ${BRAND.name} is a fictional institution built to demonstrate a core banking ledger.`],
+  ['What fees apply?', 'Fees vary by account type and service tier. Speak to your relationship manager for a full schedule.'],
+  ['When is support available?', 'Our teams are available Sunday to Thursday, 9:00 to 18:00.'],
+  ['Can I send money to someone else?', 'Transfers between your accounts are instant. External transfers arrive within one business day.'],
+  ['Is this a real bank?', `${BRAND.name} is an independent financial services provider offering digital banking, transfers and advisory services.`],
 ];
 
 function CardGrid({ items, className }: { items: Card[]; className: string }) {

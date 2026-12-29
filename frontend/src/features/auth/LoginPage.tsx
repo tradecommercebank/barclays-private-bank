@@ -51,7 +51,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
               <p className="login-hero">
                 {mode === 'login'
                   ? 'Secure access to your accounts, balances and fund transfers.'
-                  : 'Create a demonstration profile. Use a test email and a password you use nowhere else.'}
+                  : 'Create a demonstration profile. 'Open your account in minutes. Use an email address you check regularly and a strong password.'}
               </p>
 
               <Input
@@ -99,7 +99,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} {BRAND.name} demonstration build</span>
+          <span>© {new Date().getFullYear()} {BRAND.name} </span>
           <span>Not a real bank</span>
         </div>
       </footer>

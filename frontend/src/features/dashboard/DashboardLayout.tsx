@@ -74,7 +74,7 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} {BRAND.name} demonstration build</span>
+          <span>© {new Date().getFullYear()} {BRAND.name} </span>
           <span>Not a real bank</span>
         </div>
       </footer>

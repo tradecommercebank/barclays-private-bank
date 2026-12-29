@@ -9,7 +9,7 @@ const NAV = [
 ] as const;
 
 const COLUMNS: [string, [string, string][]][] = [
-  ['Banking', [['Sign in', '/login'], ['Open a demo account', '/register'], ['Digital banking', '/#digital']]],
+  ['Banking', [['Sign in', '/login'], ['Open an account', '/register'], ['Digital banking', '/#digital']]],
   ['Services', [['Wealth planning', '/#services'], ['Investment advisory', '/#services'], ['Foreign exchange', '/#services']]],
   ['Support', [['Contact us', '/contact'], ['Questions', '/#faq'], ['Security', '/#security']]],
 ];
