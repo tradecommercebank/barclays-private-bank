@@ -122,7 +122,7 @@ export function Landing() {
         <div className="lp-container lp-footer-grid">
           <div className="lp-foot-brand">
             <img src="/logo.svg" alt="Barclays Private Bank" className="lp-foot-logo" />
-            <p>Internet Banking for a the modern era of private wealth. Secure, simple and always with you.</p>
+            <p>Internet Banking for the modern era of private wealth. Secure, simple and always with you.</p>
           </div>
           <div className="lp-foot-col">
             <h4>Banking</h4>
