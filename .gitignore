@@ -24,3 +24,5 @@ Thumbs.db
 
 # Kiro spec workspace (kept locally, not published)
 .kiro/
+
+frontend/tsconfig.tsbuildinfo
