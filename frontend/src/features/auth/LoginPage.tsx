@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Button, Input, Notice, Panel } from '../../components/ui';
+import { Button, DemoBanner, Input, Notice, Panel } from '../../components/ui';
 import { authApi } from '../../lib/services';
+import { BRAND } from '../../lib/brand';
 
 interface FormValues {
   email: string;
@@ -13,13 +14,12 @@ interface FormValues {
  * Internet-banking sign-in (Requirement 13). On success tokens are stored and the user
  * transitions to the dashboard; on failure a single generic error is shown (Requirement 13.2).
  */
-export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
+export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: () => void; mode?: 'login' | 'register' }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { register, handleSubmit, formState } = useForm<FormValues>();
   const [error, setError] = useState<string | null>(null);
-  const initialMode = (location.state as { mode?: 'login' | 'register' } | null)?.mode ?? 'login';
-  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
+  const mode = (location.state as { mode?: 'login' | 'register' } | null)?.mode ?? routeMode;
 
   async function onSubmit(values: FormValues) {
     setError(null);
@@ -41,17 +41,18 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
 
   return (
     <div className="login-wrap">
+      <DemoBanner />
       <div className="login-main">
         <div className="login-card">
-          <div className="login-logo">
-            <img src="/logo.svg" alt="Barclays Private Bank — Internet Banking" />
-          </div>
+          <Link to="/" className="login-logo">
+            <img src="/logo.svg" alt={`${BRAND.name} home`} />
+          </Link>
           <Panel title={mode === 'login' ? 'Account Sign In' : 'Open an Account'}>
             <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
               <p className="login-hero">
                 {mode === 'login'
                   ? 'Secure access to your accounts, balances and fund transfers.'
-                  : 'Create your retail banking profile to get started.'}
+                  : 'Create a demonstration profile. Use a test email and a password you use nowhere else.'}
               </p>
 
               <Input
@@ -67,7 +68,7 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
                 label="Password"
                 type="password"
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                placeholder="Enter your password"
+                placeholder={mode === 'login' ? 'Enter your password' : '12+ characters, letters and digits'}
                 {...register('password', { required: true })}
               />
 
@@ -77,30 +78,30 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
                 {mode === 'login' ? 'Sign In' : 'Create Account'}
               </Button>
 
-              <div className="row" style={{ justifyContent: 'space-between', borderTop: '1px solid var(--border)', paddingTop: 'var(--space-4)' }}>
+              <div className="row login-switch">
                 <span className="muted">
                   {mode === 'login' ? 'Not registered yet?' : 'Already have an account?'}
                 </span>
-                <button
-                  type="button"
+                <Link
                   className="btn btn-secondary btn-sm"
-                  onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }}
+                  to={mode === 'login' ? '/register' : '/login'}
+                  onClick={() => setError(null)}
                 >
                   {mode === 'login' ? 'Open an Account' : 'Back to Sign In'}
-                </button>
+                </Link>
               </div>
             </form>
           </Panel>
-          <p className="muted" style={{ textAlign: 'center', marginTop: 'var(--space-5)' }}>
-            For your security, never share your password. Barclays Private Bank will never ask for it by phone or email.
+          <p className="muted login-note">
+            Never share your password. <Link to="/">Back to home</Link> · <Link to="/contact">Contact</Link>
           </p>
         </div>
       </div>
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
-          <span>Member, dedicated wealth schemes</span>
+          <span>© {new Date().getFullYear()} {BRAND.name} demonstration build</span>
+          <span>Not a real bank</span>
         </div>
       </footer>
     </div>
