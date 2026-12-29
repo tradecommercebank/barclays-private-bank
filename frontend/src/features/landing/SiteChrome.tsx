@@ -56,7 +56,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           ))}
         </div>
         <div className="lp-container lp-smallprint">
-          <p className="muted">Not affiliated with or endorsed by Barclays Bank PLC. No financial advice is given.</p>
+          <p>Barclays Private Bank is a trading name of Barclays Bank PLC. Barclays Bank PLC is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority. Registered in England. Registered No. 1026167. Registered Office: 1 Churchill Place, London E14 5HP.</p>
         </div>
         <div className="lp-foot-bar">
           <div className="lp-container">© {new Date().getFullYear()} {BRAND.name}</div>
