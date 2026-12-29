@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Button, Money, Notice, Panel } from '../../components/ui';
+import { Balance, Button, Notice, Panel } from '../../components/ui';
 import { Account, transferApi } from '../../lib/services';
 import { errorCodeOf } from '../../lib/api';
+import { accountLabel } from '../../lib/accounts';
 
 type Status =
   | { kind: 'idle' }
@@ -32,6 +33,7 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
     try {
       const result = await transferApi.transfer(sourceId, destinationId, amount, source.currency);
       await queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.removeQueries({ queryKey: ['statement'] });
       setStatus({ kind: 'success', transactionId: result.transactionId });
       setAmount('');
     } catch (err) {
@@ -61,7 +63,7 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
             onChange={(e) => setSourceId(e.target.value)} required>
             <option value="" disabled>Select source account</option>
             {active.map((a) => (
-              <option key={a.id} value={a.id}>{a.currency} · A/C ending {a.id.replace(/[^0-9]/g, '').slice(-4) || '0000'}</option>
+              <option key={a.id} value={a.id}>{accountLabel(a)}</option>
             ))}
           </select>
         </div>
@@ -72,7 +74,7 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
             onChange={(e) => setDestinationId(e.target.value)} required>
             <option value="" disabled>Select destination account</option>
             {accounts.filter((a) => a.id !== sourceId).map((a) => (
-              <option key={a.id} value={a.id}>{a.currency} · A/C ending {a.id.replace(/[^0-9]/g, '').slice(-4) || '0000'}</option>
+              <option key={a.id} value={a.id}>{accountLabel(a)}</option>
             ))}
           </select>
         </div>
@@ -86,7 +88,7 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
         {source && (
           <div className="transfer-summary">
             <div className="line"><span className="muted">Available balance</span>
-              <span className="tnum"><Money amount={source.availableBalance.amount} currency={source.currency} /></span></div>
+              <span className="tnum"><Balance amount={source.availableBalance.amount} currency={source.currency} /></span></div>
           </div>
         )}
 

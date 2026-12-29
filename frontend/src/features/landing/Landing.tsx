@@ -1,154 +1,146 @@
-import { useNavigate } from 'react-router-dom';
-import './landing.css';
+import { Link } from 'react-router-dom';
+import { Icon, IconName } from '../../components/icons';
+import { BRAND } from '../../lib/brand';
+import { HeroArt } from './HeroArt';
+import { SiteChrome } from './SiteChrome';
+import { StatCounter } from './StatCounter';
 
-/**
- * Public marketing landing page â€” a premium retail-bank presentation with header
- * navigation, a two-column hero, quick-service tiles, a security band, and a footer.
- */
-export function Landing() {
-  const navigate = useNavigate();
-  const goLogin = () => navigate('/login', { state: { mode: 'login' } });
-  const goRegister = () => navigate('/login', { state: { mode: 'register' } });
+type Card = { icon: IconName; title: string; text: string };
 
+const SERVICES: Card[] = [
+  { icon: 'compass', title: 'Wealth Planning', text: 'Map family goals, succession and liquidity into one long-term plan, reviewed as your circumstances change.' },
+  { icon: 'chart', title: 'Investment Advisory', text: 'Discuss portfolio construction and risk appetite with an adviser before any decision is taken.' },
+  { icon: 'exchange', title: 'Foreign Exchange', text: 'Hold accounts in BDT, USD, EUR, GBP and other major currencies, each with its own ledger.' },
+  { icon: 'star', title: 'Premier Banking', text: 'A named relationship contact, priority call-backs and a single view of your everyday accounts.' },
+  { icon: 'building', title: 'Corporate Advisory', text: 'Support for owners weighing capital structure, cash management and ownership transitions.' },
+];
+
+const DIGITAL: Card[] = [
+  { icon: 'lock', title: 'Internet banking security', text: 'Sessions use short-lived access tokens, and sign-in locks temporarily after repeated failed attempts.' },
+  { icon: 'bolt', title: 'Instant transfers', text: 'Move money between your accounts in the same currency. Each instruction is processed exactly once.' },
+  { icon: 'ledger', title: 'Real-time statements', text: 'Every entry appears with its running balance, derived directly from an append-only ledger.' },
+];
+
+const SECURITY: Card[] = [
+  { icon: 'lock', title: 'Encryption', text: 'Traffic to the hosted site travels over HTTPS. Passwords are stored only as Argon2id hashes, never as text.' },
+  { icon: 'key', title: 'Two-factor authentication', text: 'Not yet available in this build. A production bank should require a second factor at sign-in and for payments.' },
+  { icon: 'shield', title: 'Deposit protection', text: 'None applies here: no money is held. A real bank would name its scheme, its limit and who qualifies.' },
+];
+
+const FAQ = [
+  ['How do I open an account?', 'Choose “Open an Account”, register with a test email address and a password of at least 12 characters with a letter and a number, then open an account in the currency you want from your dashboard.'],
+  ['Are there transfer limits?', 'A transfer can use your available balance plus any arranged overdraft on the source account. Both accounts must be in the same currency.'],
+  ['What fees apply?', 'None. This demonstration charges nothing and holds no real money.'],
+  ['When is support available?', 'The illustrative hours are Sunday to Thursday, 9:00 to 18:00. The call-back form is a demonstration and sends nothing.'],
+  ['Can I send money to someone else?', 'The dashboard currently transfers between your own accounts only.'],
+  ['Is this a real bank?', `No. ${BRAND.name} is a fictional institution built to demonstrate a core banking ledger.`],
+];
+
+function CardGrid({ items, className }: { items: Card[]; className: string }) {
   return (
-    <div className="lp">
-      {/* Utility strip */}
-      <div className="lp-utility">
-        <div className="lp-container lp-utility-inner">
-          <span>Helpline 16xxx &nbsp;Â·&nbsp; help@ledgerbank.com.bd</span>
-          <span className="lp-util-links">
-            <a href="#" onClick={(e) => e.preventDefault()}>à¦¬à¦¾à¦‚à¦²à¦¾</a>
-            <span className="sep">|</span>
-            <a href="#" onClick={(e) => e.preventDefault()}>EN</a>
-            <span className="sep">|</span>
-            <a href="#" onClick={(e) => e.preventDefault()}>Branch &amp; ATM</a>
-          </span>
-        </div>
-      </div>
+    <div className={className}>
+      {items.map((c) => (
+        <article key={c.title} className="lp-card">
+          <span className="lp-card-icon"><Icon name={c.icon} size={24} /></span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
-      {/* Header */}
-      <header className="lp-header">
-        <div className="lp-container lp-header-inner">
-          <img src="/logo.svg" alt="Barclays Private Bank" className="lp-logo" />
-          <nav className="lp-nav">
-            <a href="#" onClick={(e) => e.preventDefault()}>Personal</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Business</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Cards</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Loans</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Rates</a>
-          </nav>
-          <button className="lp-btn lp-btn-primary" onClick={goLogin}>Internet Banking Login</button>
-        </div>
-      </header>
+function Heading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
+  return (
+    <div className="lp-heading">
+      <span className="lp-eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      <p>{intro}</p>
+    </div>
+  );
+}
 
-      {/* Hero */}
+/** Public landing page for the demonstration bank. */
+export function Landing() {
+  return (
+    <SiteChrome>
       <section className="lp-hero">
         <div className="lp-container lp-hero-inner">
           <div className="lp-hero-copy">
-            <span className="lp-eyebrow">Banking that moves with you</span>
-            <h1>Secure. Simple.<br /><span className="accent">Always with you.</span></h1>
+            <span className="lp-eyebrow">Private banking, considered</span>
+            <h1>Your wealth, kept in <span className="accent">clear account.</span></h1>
             <p>
-              Manage your accounts, transfer funds and track every transaction â€” anytime,
-              anywhere â€” with Barclays Private Bank Internet Banking.
+              {BRAND.name} pairs the discretion of traditional private banking with a ledger you can
+              inspect line by line: balances, transfers and statements in one quiet, dependable place.
             </p>
             <div className="lp-cta">
-              <button className="lp-btn lp-btn-primary lp-btn-lg" onClick={goLogin}>
-                Login to Your Account â†’
-              </button>
-              <button className="lp-btn lp-btn-outline lp-btn-lg" onClick={goRegister}>
-                Open an Account
-              </button>
+              <Link className="lp-btn lp-btn-primary lp-btn-lg" to="/register">Open an Account</Link>
+              <Link className="lp-btn lp-btn-outline lp-btn-lg" to="/login">Login to Your Account</Link>
             </div>
-            <ul className="lp-hero-points">
-              <li><strong>Bank-grade security</strong><span>256-bit encryption</span></li>
-              <li><strong>Real-time balances</strong><span>Instant ledger updates</span></li>
-              <li><strong>24/7 support</strong><span>We're here anytime</span></li>
-            </ul>
           </div>
-
-          <div className="lp-hero-art">
-            <div className="lp-hero-photo" role="img" aria-label="Customer using Barclays Private Bank internet banking" />
-            <div className="lp-hero-frame" aria-hidden />
-          </div>
+          <HeroArt />
         </div>
       </section>
 
-      {/* Quick services */}
-      <section className="lp-services">
+      <section id="why" className="lp-section">
         <div className="lp-container">
-          <h2 className="lp-section-title">Everyday Banking, Made Effortless</h2>
-          <div className="lp-tiles">
-            {[
-              { t: 'Fund Transfer', d: 'Move money between accounts instantly and securely.' },
-              { t: 'Pay Bills', d: 'Settle utilities and cards from one dashboard.' },
-              { t: 'Account Statements', d: 'Download statements with running balances.' },
-              { t: 'Card Services', d: 'Manage limits, blocks and renewals on the go.' },
-            ].map((s) => (
-              <article key={s.t} className="lp-tile">
-                <div className="lp-tile-bar" />
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-                <a href="#" onClick={(e) => { e.preventDefault(); goLogin(); }}>Get started â†’</a>
-              </article>
-            ))}
+          <Heading eyebrow={`Why ${BRAND.short}`} title="Stewardship before salesmanship"
+            intro="Private banking rests on three habits: keeping exact records, speaking plainly and thinking in decades. We designed this service around them. Each balance is calculated from the underlying entries, so what you see is what the ledger holds. Corrections are recorded as new entries and history is never rewritten. Clients with interests in several countries can keep separate accounts by currency, without totals being blurred together. Advice begins with your circumstances, not a product list, and a relationship contact stays with you as those circumstances change." />
+          <div className="lp-stats">
+            <StatCounter prefix="$" value={12} suffix="bn" label="Assets under management" />
+            <StatCounter value={11} label="Account currencies supported" />
+            <StatCounter value={40} suffix="+" label="Markets reached" />
+            <StatCounter value={25} suffix=" yrs" label="Average client relationship" />
           </div>
+          <p className="lp-note">Figures are illustrative only, except the supported currencies.</p>
         </div>
       </section>
 
-      {/* Trust band */}
-      <section className="lp-trust">
-        <div className="lp-container lp-trust-inner">
-          <div className="lp-trust-item">
-            <strong>à§³ Strong &amp; Stable</strong>
-            <span>A balance sheet you can rely on</span>
-          </div>
-          <div className="lp-trust-item">
-            <strong>Your Privacy Matters</strong>
-            <span>We protect your data end to end</span>
-          </div>
-          <div className="lp-trust-item">
-            <strong>Trusted by Thousands</strong>
-            <span>Reliable banking, every single day</span>
-          </div>
-          <div className="lp-trust-item">
-            <strong>Regulated</strong>
-            <span>Operating under dedicated wealth schemes</span>
-          </div>
+      <section id="services" className="lp-section lp-alt">
+        <div className="lp-container">
+          <Heading eyebrow="Services" title="One relationship, five disciplines"
+            intro="Advisory services shown here describe what a private bank would offer. Accounts, transfers and statements are the parts you can use in this demonstration." />
+          <CardGrid items={SERVICES} className="lp-grid lp-grid-5" />
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="lp-footer">
-        <div className="lp-container lp-footer-grid">
-          <div className="lp-foot-brand">
-            <img src="/logo.svg" alt="Barclays Private Bank" className="lp-foot-logo" />
-            <p>Internet Banking for a the modern era of private wealth. Secure, simple and always with you.</p>
-          </div>
-          <div className="lp-foot-col">
-            <h4>Banking</h4>
-            <a href="#" onClick={(e) => e.preventDefault()}>Accounts</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Fund Transfer</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Statements</a>
-          </div>
-          <div className="lp-foot-col">
-            <h4>Support</h4>
-            <a href="#" onClick={(e) => e.preventDefault()}>Help Centre</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Branch &amp; ATM</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Contact Us</a>
-          </div>
-          <div className="lp-foot-col">
-            <h4>Get the App</h4>
-            <a href="#" onClick={(e) => e.preventDefault()}>Android</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>iOS</a>
-          </div>
+      <section id="digital" className="lp-section">
+        <div className="lp-container">
+          <Heading eyebrow="Digital banking" title="Your ledger, wherever you are"
+            intro="Designed for phone, tablet and desktop, with the same figures on each." />
+          <CardGrid items={DIGITAL} className="lp-grid lp-grid-3" />
         </div>
-        <div className="lp-foot-bar">
-          <div className="lp-container lp-foot-bar-inner">
-            <span>Â© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
-            <span>Secured with 256-bit encryption</span>
-          </div>
+      </section>
+
+      <section id="security" className="lp-section lp-dark">
+        <div className="lp-container">
+          <Heading eyebrow="Security and trust" title="Plain about what protects you"
+            intro="Trust depends on knowing exactly which safeguards exist, so this page states what is in place and what is not." />
+          <CardGrid items={SECURITY} className="lp-grid lp-grid-3" />
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <section className="lp-section lp-alt">
+        <figure className="lp-container lp-quote">
+          <blockquote>
+            “Good private banking is mostly listening. The portfolio comes after we understand what the
+            money is for, who depends on it and what would keep you awake.”
+          </blockquote>
+          <figcaption>A private banker's perspective (illustrative, not a real person or client)</figcaption>
+        </figure>
+      </section>
+
+      <section id="faq" className="lp-section">
+        <div className="lp-container lp-faq">
+          <Heading eyebrow="FAQ" title="Common questions" intro="Short answers about accounts, limits, fees and support." />
+          {FAQ.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </SiteChrome>
   );
 }
