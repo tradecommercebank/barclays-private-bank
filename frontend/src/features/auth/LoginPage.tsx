@@ -44,7 +44,7 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
       <div className="login-main">
         <div className="login-card">
           <div className="login-logo">
-            <img src="/logo.svg" alt="Barclays Private Bank â€” Internet Banking" />
+            <img src="/logo.svg" alt="Barclays Private Bank — Internet Banking" />
           </div>
           <Panel title={mode === 'login' ? 'Account Sign In' : 'Open an Account'}>
             <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
@@ -99,7 +99,7 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>Â© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
           <span>Member, dedicated wealth schemes</span>
         </div>
       </footer>

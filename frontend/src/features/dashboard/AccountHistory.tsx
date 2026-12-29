@@ -33,9 +33,9 @@ export function AccountHistory() {
         <div className="page-title">
           <div>
             <h1>Account Statement</h1>
-            <p className="tnum">A/C {acctNo.slice(0, 4)} {acctNo.slice(4, 8)} {acctNo.slice(8, 12)} Â· {currency}</p>
+            <p className="tnum">A/C {acctNo.slice(0, 4)} {acctNo.slice(4, 8)} {acctNo.slice(8, 12)} · {currency}</p>
           </div>
-          <Button variant="secondary" size="sm" onClick={() => navigate('/dashboard')}>â† Back to Summary</Button>
+          <Button variant="secondary" size="sm" onClick={() => navigate('/dashboard')}>← Back to Summary</Button>
         </div>
       </div>
 
@@ -52,7 +52,7 @@ export function AccountHistory() {
       )}
 
       <Panel title="Transaction History" bodyPad={false}>
-        {isLoading && <div style={{ padding: 'var(--space-5)' }} className="muted">Loading statementâ€¦</div>}
+        {isLoading && <div style={{ padding: 'var(--space-5)' }} className="muted">Loading statement…</div>}
         {statement && statement.items.length === 0 && (
           <div className="empty">No transactions recorded for this account.</div>
         )}

@@ -56,7 +56,7 @@ export function DashboardHome() {
               <span className="muted">{accounts.length} account{accounts.length > 1 ? 's' : ''}</span>
             ) : undefined}
           >
-            {isLoading && <span className="muted">Loading accountsâ€¦</span>}
+            {isLoading && <span className="muted">Loading accounts…</span>}
 
             {!isLoading && accounts && accounts.length === 0 && (
               <div className="empty">
@@ -101,7 +101,7 @@ function AccountCard({ account, onOpen }: { account: Account; onOpen: () => void
       onKeyDown={(e) => e.key === 'Enter' && onOpen()}>
       <div className="acct-top">
         <div>
-          <div className="acct-type">Savings Â· {account.currency}</div>
+          <div className="acct-type">Savings · {account.currency}</div>
           <div className="acct-no tnum">A/C {maskAccountNo(account.id)}</div>
         </div>
         <span className={`badge ${account.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>

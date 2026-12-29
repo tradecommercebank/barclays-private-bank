@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import './landing.css';
 
 /**
- * Public marketing landing page â€” a premium retail-bank presentation with header
+ * Public marketing landing page — a premium retail-bank presentation with header
  * navigation, a two-column hero, quick-service tiles, a security band, and a footer.
  */
 export function Landing() {
@@ -15,9 +15,9 @@ export function Landing() {
       {/* Utility strip */}
       <div className="lp-utility">
         <div className="lp-container lp-utility-inner">
-          <span>Helpline 16xxx &nbsp;Â·&nbsp; help@ledgerbank.com.bd</span>
+          <span>Helpline 16xxx &nbsp;·&nbsp; help@ledgerbank.com.bd</span>
           <span className="lp-util-links">
-            <a href="#" onClick={(e) => e.preventDefault()}>à¦¬à¦¾à¦‚à¦²à¦¾</a>
+            <a href="#" onClick={(e) => e.preventDefault()}>বাংলা</a>
             <span className="sep">|</span>
             <a href="#" onClick={(e) => e.preventDefault()}>EN</a>
             <span className="sep">|</span>
@@ -48,12 +48,12 @@ export function Landing() {
             <span className="lp-eyebrow">Banking that moves with you</span>
             <h1>Secure. Simple.<br /><span className="accent">Always with you.</span></h1>
             <p>
-              Manage your accounts, transfer funds and track every transaction â€” anytime,
-              anywhere â€” with Barclays Private Bank Internet Banking.
+              Manage your accounts, transfer funds and track every transaction — anytime,
+              anywhere — with Barclays Private Bank Internet Banking.
             </p>
             <div className="lp-cta">
               <button className="lp-btn lp-btn-primary lp-btn-lg" onClick={goLogin}>
-                Login to Your Account â†’
+                Login to Your Account →
               </button>
               <button className="lp-btn lp-btn-outline lp-btn-lg" onClick={goRegister}>
                 Open an Account
@@ -88,7 +88,7 @@ export function Landing() {
                 <div className="lp-tile-bar" />
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
-                <a href="#" onClick={(e) => { e.preventDefault(); goLogin(); }}>Get started â†’</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); goLogin(); }}>Get started →</a>
               </article>
             ))}
           </div>
@@ -99,7 +99,7 @@ export function Landing() {
       <section className="lp-trust">
         <div className="lp-container lp-trust-inner">
           <div className="lp-trust-item">
-            <strong>à§³ Strong &amp; Stable</strong>
+            <strong>৳ Strong &amp; Stable</strong>
             <span>A balance sheet you can rely on</span>
           </div>
           <div className="lp-trust-item">
@@ -144,7 +144,7 @@ export function Landing() {
         </div>
         <div className="lp-foot-bar">
           <div className="lp-container lp-foot-bar-inner">
-            <span>Â© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
             <span>Secured with 256-bit encryption</span>
           </div>
         </div>
