@@ -44,7 +44,7 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
       <div className="login-main">
         <div className="login-card">
           <div className="login-logo">
-            <img src="/logo.png" alt="Ledger Bank — Internet Banking" />
+            <img src="/logo.svg" alt="Barclays Private Bank â€” Internet Banking" />
           </div>
           <Panel title={mode === 'login' ? 'Account Sign In' : 'Open an Account'}>
             <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
@@ -92,15 +92,15 @@ export function LoginPage({ onAuthed }: { onAuthed: () => void }) {
             </form>
           </Panel>
           <p className="muted" style={{ textAlign: 'center', marginTop: 'var(--space-5)' }}>
-            For your security, never share your password. Ledger Bank will never ask for it by phone or email.
+            For your security, never share your password. Barclays Private Bank will never ask for it by phone or email.
           </p>
         </div>
       </div>
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} Ledger Bank Ltd. All rights reserved.</span>
-          <span>Member, Bangladesh Bank scheme</span>
+          <span>Â© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
+          <span>Member, dedicated wealth schemes</span>
         </div>
       </footer>
     </div>

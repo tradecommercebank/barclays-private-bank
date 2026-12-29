@@ -24,17 +24,17 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
     <div className="app-shell">
       <div className="utility-bar">
         <div className="utility-inner">
-          <span className="hide-sm">Last login: this session · {today}</span>
-          <span>Helpline 16xxx · help@ledgerbank.com.bd</span>
+          <span className="hide-sm">Last login: this session Â· {today}</span>
+          <span>Helpline 16xxx Â· help@ledgerbank.com.bd</span>
         </div>
       </div>
 
       <header className="brandbar">
         <div className="brandbar-inner">
           <div className="brand">
-            <span className="brand-mark">৳</span>
+            <span className="brand-mark">à§³</span>
             <span className="brand-name">
-              <strong>Ledger Bank</strong>
+              <strong>Barclays Private Bank</strong>
               <span>Internet Banking</span>
             </span>
           </div>
@@ -53,20 +53,20 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
           <div className="sidebar-group">
             <div className="sidebar-group-title">Main Menu</div>
             <a className={`nav-item ${isHome ? 'active' : ''}`} onClick={() => navigate('/dashboard')}>
-              <span className="nav-ico">▤</span> Account Summary
+              <span className="nav-ico">â–¤</span> Account Summary
             </a>
             <a className={`nav-item ${location.pathname.startsWith('/dashboard/accounts') ? 'active' : ''}`}
                onClick={() => navigate('/dashboard')}>
-              <span className="nav-ico">⇄</span> Fund Transfer
+              <span className="nav-ico">â‡„</span> Fund Transfer
             </a>
             <a className="nav-item" onClick={() => navigate('/dashboard')}>
-              <span className="nav-ico">▦</span> Transaction History
+              <span className="nav-ico">â–¦</span> Transaction History
             </a>
           </div>
           <div className="sidebar-group">
             <div className="sidebar-group-title">Support</div>
             <a className="nav-item" href="#" onClick={(e) => e.preventDefault()}>
-              <span className="nav-ico">☎</span> Contact Bank
+              <span className="nav-ico">â˜Ž</span> Contact Bank
             </a>
           </div>
         </nav>
@@ -78,7 +78,7 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} Ledger Bank Ltd. All rights reserved.</span>
+          <span>Â© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
           <span>Secured with 256-bit encryption</span>
         </div>
       </footer>

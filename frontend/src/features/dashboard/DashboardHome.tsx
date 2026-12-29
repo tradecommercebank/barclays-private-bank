@@ -12,7 +12,7 @@ import { TransferForm } from './TransferForm';
 export function DashboardHome() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [newCurrency, setNewCurrency] = useState('BDT');
+  const [newCurrency, setNewCurrency] = useState('GBP');
 
   const { data: accounts, isLoading } = useQuery({
     queryKey: ['accounts'],
@@ -25,7 +25,7 @@ export function DashboardHome() {
   });
 
   const total = (accounts ?? []).reduce((sum, a) => sum + Number(a.availableBalance.amount), 0);
-  const primaryCurrency = accounts?.[0]?.currency ?? 'BDT';
+  const primaryCurrency = accounts?.[0]?.currency ?? 'GBP';
 
   return (
     <div className="stack">
@@ -39,7 +39,7 @@ export function DashboardHome() {
           <div className="row">
             <select className="select" style={{ width: 110 }} value={newCurrency}
               onChange={(e) => setNewCurrency(e.target.value)} aria-label="Currency for new account">
-              {['BDT', 'USD', 'EUR', 'GBP'].map((c) => <option key={c} value={c}>{c}</option>)}
+              {['GBP', 'USD', 'EUR', 'GBP'].map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
             <Button loading={openAccount.isPending} onClick={() => openAccount.mutate()}>
               + Open Account
@@ -56,7 +56,7 @@ export function DashboardHome() {
               <span className="muted">{accounts.length} account{accounts.length > 1 ? 's' : ''}</span>
             ) : undefined}
           >
-            {isLoading && <span className="muted">Loading accounts…</span>}
+            {isLoading && <span className="muted">Loading accountsâ€¦</span>}
 
             {!isLoading && accounts && accounts.length === 0 && (
               <div className="empty">
@@ -101,7 +101,7 @@ function AccountCard({ account, onOpen }: { account: Account; onOpen: () => void
       onKeyDown={(e) => e.key === 'Enter' && onOpen()}>
       <div className="acct-top">
         <div>
-          <div className="acct-type">Savings · {account.currency}</div>
+          <div className="acct-type">Savings Â· {account.currency}</div>
           <div className="acct-no tnum">A/C {maskAccountNo(account.id)}</div>
         </div>
         <span className={`badge ${account.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>

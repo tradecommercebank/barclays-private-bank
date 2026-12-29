@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import './landing.css';
 
 /**
- * Public marketing landing page — a premium retail-bank presentation with header
+ * Public marketing landing page â€” a premium retail-bank presentation with header
  * navigation, a two-column hero, quick-service tiles, a security band, and a footer.
  */
 export function Landing() {
@@ -15,9 +15,9 @@ export function Landing() {
       {/* Utility strip */}
       <div className="lp-utility">
         <div className="lp-container lp-utility-inner">
-          <span>Helpline 16xxx &nbsp;·&nbsp; help@ledgerbank.com.bd</span>
+          <span>Helpline 16xxx &nbsp;Â·&nbsp; help@ledgerbank.com.bd</span>
           <span className="lp-util-links">
-            <a href="#" onClick={(e) => e.preventDefault()}>বাংলা</a>
+            <a href="#" onClick={(e) => e.preventDefault()}>à¦¬à¦¾à¦‚à¦²à¦¾</a>
             <span className="sep">|</span>
             <a href="#" onClick={(e) => e.preventDefault()}>EN</a>
             <span className="sep">|</span>
@@ -29,7 +29,7 @@ export function Landing() {
       {/* Header */}
       <header className="lp-header">
         <div className="lp-container lp-header-inner">
-          <img src="/logo.png" alt="Ledger Bank" className="lp-logo" />
+          <img src="/logo.svg" alt="Barclays Private Bank" className="lp-logo" />
           <nav className="lp-nav">
             <a href="#" onClick={(e) => e.preventDefault()}>Personal</a>
             <a href="#" onClick={(e) => e.preventDefault()}>Business</a>
@@ -48,12 +48,12 @@ export function Landing() {
             <span className="lp-eyebrow">Banking that moves with you</span>
             <h1>Secure. Simple.<br /><span className="accent">Always with you.</span></h1>
             <p>
-              Manage your accounts, transfer funds and track every transaction — anytime,
-              anywhere — with Ledger Bank Internet Banking.
+              Manage your accounts, transfer funds and track every transaction â€” anytime,
+              anywhere â€” with Barclays Private Bank Internet Banking.
             </p>
             <div className="lp-cta">
               <button className="lp-btn lp-btn-primary lp-btn-lg" onClick={goLogin}>
-                Login to Your Account →
+                Login to Your Account â†’
               </button>
               <button className="lp-btn lp-btn-outline lp-btn-lg" onClick={goRegister}>
                 Open an Account
@@ -67,7 +67,7 @@ export function Landing() {
           </div>
 
           <div className="lp-hero-art">
-            <div className="lp-hero-photo" role="img" aria-label="Customer using Ledger Bank internet banking" />
+            <div className="lp-hero-photo" role="img" aria-label="Customer using Barclays Private Bank internet banking" />
             <div className="lp-hero-frame" aria-hidden />
           </div>
         </div>
@@ -88,7 +88,7 @@ export function Landing() {
                 <div className="lp-tile-bar" />
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
-                <a href="#" onClick={(e) => { e.preventDefault(); goLogin(); }}>Get started →</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); goLogin(); }}>Get started â†’</a>
               </article>
             ))}
           </div>
@@ -99,7 +99,7 @@ export function Landing() {
       <section className="lp-trust">
         <div className="lp-container lp-trust-inner">
           <div className="lp-trust-item">
-            <strong>৳ Strong &amp; Stable</strong>
+            <strong>à§³ Strong &amp; Stable</strong>
             <span>A balance sheet you can rely on</span>
           </div>
           <div className="lp-trust-item">
@@ -112,7 +112,7 @@ export function Landing() {
           </div>
           <div className="lp-trust-item">
             <strong>Regulated</strong>
-            <span>Operating under Bangladesh Bank scheme</span>
+            <span>Operating under dedicated wealth schemes</span>
           </div>
         </div>
       </section>
@@ -121,8 +121,8 @@ export function Landing() {
       <footer className="lp-footer">
         <div className="lp-container lp-footer-grid">
           <div className="lp-foot-brand">
-            <img src="/logo.png" alt="Ledger Bank" className="lp-foot-logo" />
-            <p>Internet Banking for a modern Bangladesh. Secure, simple and always with you.</p>
+            <img src="/logo.svg" alt="Barclays Private Bank" className="lp-foot-logo" />
+            <p>Internet Banking for a the modern era of private wealth. Secure, simple and always with you.</p>
           </div>
           <div className="lp-foot-col">
             <h4>Banking</h4>
@@ -144,7 +144,7 @@ export function Landing() {
         </div>
         <div className="lp-foot-bar">
           <div className="lp-container lp-foot-bar-inner">
-            <span>© {new Date().getFullYear()} Ledger Bank Ltd. All rights reserved.</span>
+            <span>Â© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
             <span>Secured with 256-bit encryption</span>
           </div>
         </div>

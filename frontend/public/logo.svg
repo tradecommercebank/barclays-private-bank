@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="360" height="64" viewBox="0 0 360 64">
+  <title>Barclays Private Bank</title>
+  <rect x="4" y="12" width="40" height="40" rx="9" fill="#006DE3"/>
+  <path d="M12 44 L18 20 L24 36 L30 20 L36 44" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="58" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#010F74">Barclays</text>
+  <text x="59" y="52" font-family="Inter, 'Segoe UI', Arial" font-size="13" fill="#006DE3" letter-spacing="3">PRIVATE BANK</text>
+</svg>

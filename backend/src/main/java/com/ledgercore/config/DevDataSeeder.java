@@ -33,19 +33,19 @@ public class DevDataSeeder {
     ApplicationRunner seed(AuthService authService, AccountService accountService,
                            LedgerService ledgerService, UserRepository userRepository) {
         return args -> {
-            if (userRepository.findByEmailNormalized("admin@ledger.local").isPresent()) {
+            if (userRepository.findByEmailNormalized("admin@privatebankbarclays.com").isPresent()) {
                 log.info("Seed data already present; skipping.");
                 return;
             }
 
             // Admin (registered as CUSTOMER then promoted).
-            UUID adminId = authService.register("admin@ledger.local", "AdminPass123!");
+            UUID adminId = authService.register("admin@privatebankbarclays.com", "AdminPass123!");
             User admin = userRepository.findById(adminId).orElseThrow();
             admin.setRole(Role.ADMIN);
             userRepository.save(admin);
 
             // Demo customer with two BDT accounts.
-            UUID demoId = authService.register("demo@ledger.local", "DemoPass1234!");
+            UUID demoId = authService.register("demo@privatebankbarclays.com", "DemoPass1234!");
             Account checking = accountService.openAccount(demoId, "BDT", BigDecimal.ZERO);
             accountService.openAccount(demoId, "BDT", new BigDecimal("50000.00"));
 
@@ -57,7 +57,7 @@ public class DevDataSeeder {
                             PostingLine.credit(checking.getId(), new BigDecimal("250000.00"))),
                     "BDT", null, "seed-opening-balance");
 
-            log.info("Seeded demo data: admin@ledger.local / AdminPass123!, demo@ledger.local / DemoPass1234!");
+            log.info("Seeded demo data: admin@privatebankbarclays.com / AdminPass123!, demo@privatebankbarclays.com / DemoPass1234!");
         };
     }
 }
