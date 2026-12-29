@@ -16,7 +16,7 @@ export function Landing() {
       {/* Utility strip */}
       <div className="lp-utility">
         <div className="lp-container lp-utility-inner">
-          <span>Helpline 16xxx &nbsp;·&nbsp; help@ledgerbank.com.bd</span>
+          <CallbackLink />
           <span className="lp-util-links">
             <a href="#" onClick={(e) => e.preventDefault()}>বাংলা</a>
             <span className="sep">|</span>

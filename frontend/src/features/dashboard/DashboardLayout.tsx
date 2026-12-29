@@ -26,7 +26,7 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
       <div className="utility-bar">
         <div className="utility-inner">
           <span className="hide-sm">Last login: this session · {today}</span>
-          <span>Helpline 16xxx · help@ledgerbank.com.bd</span>
+          <CallbackLink />
         </div>
       </div>
 
