@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import CallbackLink from '../../components/CallbackRequestModal';
-import { DemoBanner } from '../../components/ui';
 import { BRAND } from '../../lib/brand';
 import './landing.css';
 
@@ -19,7 +18,6 @@ const COLUMNS: [string, [string, string][]][] = [
 export function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <div className="lp">
-      <DemoBanner />
       <div className="lp-utility">
         <div className="lp-container lp-utility-inner">
           <CallbackLink />
@@ -45,7 +43,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
         <div className="lp-container lp-footer-grid">
           <div className="lp-foot-brand">
             <img src="/logo.svg" alt={BRAND.name} className="lp-foot-logo" />
-            <p>A demonstration of private internet banking on a double-entry ledger.</p>
+            <p>Private internet banking secured by a double-entry ledger.</p>
             <p>{BRAND.email}<br />Support hours (illustrative): Sunday to Thursday, 9:00 to 18:00</p>
           </div>
           {COLUMNS.map(([title, links]) => (
@@ -58,14 +56,10 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           ))}
         </div>
         <div className="lp-container lp-smallprint">
-          <p><strong>{BRAND.name} demonstration build.</strong> This is a fictional institution. It is not a bank,
-            holds no licence, is not authorised or supervised by any regulator, and is not covered by any deposit
-            protection scheme. No product or service described here is offered to the public.</p>
-          <p>Balances, figures, quotations and statistics are illustrative and do not describe any real institution.
-            Nothing on this site is financial, investment, tax or legal advice.</p>
+          <p>Demonstration build for software-engineering purposes only. Not affiliated with or endorsed by Barclays Bank PLC. No financial advice is given.</p>
         </div>
         <div className="lp-foot-bar">
-          <div className="lp-container">© {new Date().getFullYear()} {BRAND.name} demonstration build</div>
+          <div className="lp-container">© {new Date().getFullYear()} {BRAND.name}</div>
         </div>
       </footer>
     </div>

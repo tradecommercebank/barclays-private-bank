@@ -41,7 +41,6 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
 
   return (
     <div className="login-wrap">
-      <DemoBanner />
       <div className="login-main">
         <div className="login-card">
           <Link to="/" className="login-logo">

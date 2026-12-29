@@ -1,7 +1,7 @@
-/** Single source of truth for the (fictional) demonstration brand. */
+/** Single source of truth for the brand. */
 export const BRAND = {
-  name: 'Aldermere Private Bank',
-  short: 'Aldermere',
-  email: 'clientcare@aldermere.example',
-  demoNotice: 'Demonstration build. Not a real bank: no real money, and do not enter real passwords or personal details.',
+  name: 'Barclays Private Bank',
+  short: 'Barclays',
+  email: 'clientcare@privatebankbarclays.com',
+  demoNotice: 'Demonstration build for software-engineering purposes only. Not affiliated with or endorsed by Barclays Bank PLC.',
 };

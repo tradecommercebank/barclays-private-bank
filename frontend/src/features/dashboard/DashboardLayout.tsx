@@ -31,7 +31,6 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
 
   return (
     <div className="app-shell">
-      <DemoBanner />
       <div className="utility-bar">
         <div className="utility-inner">
           <span className="hide-sm">Signed in · {today}</span>
