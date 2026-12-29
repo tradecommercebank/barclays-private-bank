@@ -1,5 +1,5 @@
 /*
- * Barclays Private Bank aesthetic:
+ * Private-bank aesthetic:
  * deep navy authority, vivid #006DE3 actions, airy white surfaces,
  * generous rounded corners, soft shadows.
  */
@@ -16,8 +16,8 @@
   --text-xl: 22px;
   --text-2xl: 30px;
 
-  /* Brand — Barclays Private Bank */
-  --brand: #006de3;          /* Barclays Blue — buttons, links, highlights */
+  /* Brand */
+  --brand: #006de3;          /* Primary blue: buttons, links, highlights */
   --brand-dark: #010f74;     /* Deep Navy — headers, hero bands, footers   */
   --brand-darker: #000b52;   /* Darkest navy — hover/pressed states        */
   --brand-line: #4d8fe0;     /* Soft blue divider lines                    */
@@ -38,7 +38,7 @@
   --text-faint: #8a94a0;
 
   /* Semantic */
-  --positive: #07747e;       /* Teal — Barclays secondary positive         */
+  --positive: #07747e;       /* Teal — secondary positive         */
   --negative: #c0282d;
   --warning: #b7791f;
   --info: #006de3;
@@ -59,6 +59,14 @@
   /* Soft luxury elevation */
   --shadow-bar: 0 1px 0 rgba(1, 15, 116, 0.25);
   --shadow-panel: 0 4px 16px rgba(16, 32, 48, 0.08);
+
+  --shadow-card: 0 1px 2px rgba(16, 32, 48, 0.06), 0 2px 8px rgba(16, 32, 48, 0.05);
+  --shadow-raised: 0 10px 28px rgba(16, 32, 48, 0.12);
+  --transition: 150ms ease;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --text-display: clamp(34px, 5vw, 56px);
+  --text-title: clamp(26px, 3vw, 34px);
+  --section-y: clamp(48px, 7vw, 88px);
 
   --content-max: 1240px;
   --sidebar-w: 244px;

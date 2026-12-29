@@ -1,6 +1,8 @@
 import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef } from 'react';
 import './ui.css';
 import { formatMoney } from '../lib/money';
+import { BRAND } from '../lib/brand';
+import { Icon, IconName } from './icons';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'danger';
@@ -64,4 +66,39 @@ export function Money({ amount, currency, tone }: { amount: string; currency: st
 
 export function Notice({ kind, children }: { kind: 'success' | 'error' | 'info'; children: ReactNode }) {
   return <div className={`notice notice-${kind}`} role="status">{children}</div>;
+}
+
+/** Balance with accounting-style presentation: a debit balance reads "DR", never a bare minus. */
+export function Balance({ amount, currency }: { amount: string; currency: string }) {
+  if (Number(amount) >= 0) return <Money amount={amount} currency={currency} />;
+  return (
+    <span className="money money-negative">
+      {formatMoney(amount.replace('-', ''), currency)} <abbr className="dr" title="Debit balance">DR</abbr>
+    </span>
+  );
+}
+
+export function Skeleton({ lines = 3, label = 'Loading' }: { lines?: number; label?: string }) {
+  return (
+    <div className="skeleton" role="status" aria-label={label}>
+      {Array.from({ length: lines }, (_, i) => <span key={i} />)}
+    </div>
+  );
+}
+
+export function EmptyState({ icon, title, message, action }: {
+  icon: IconName; title: string; message: string; action?: ReactNode;
+}) {
+  return (
+    <div className="empty">
+      <span className="empty-icon"><Icon name={icon} size={28} /></span>
+      <h3>{title}</h3>
+      <p>{message}</p>
+      {action}
+    </div>
+  );
+}
+
+export function DemoBanner() {
+  return <div className="demo-banner" role="note">{BRAND.demoNotice}</div>;
 }

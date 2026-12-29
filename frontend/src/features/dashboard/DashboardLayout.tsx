@@ -1,6 +1,15 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Icon, IconName } from '../../components/icons';
+import { BRAND } from '../../lib/brand';
 import CallbackLink from '../../components/CallbackRequestModal';
 import { authApi } from '../../lib/services';
+
+const NAV: [string, IconName, string, string][] = [
+  ['/dashboard', 'home', 'Account Summary', 'Summary'],
+  ['/dashboard/transfer', 'transfer', 'Fund Transfer', 'Transfer'],
+  ['/dashboard/transactions', 'history', 'Transaction History', 'History'],
+  ['/dashboard/contact', 'phone', 'Contact Bank', 'Contact'],
+];
 
 /**
  * Authenticated internet-banking shell: utility strip, brand header, left navigation,
@@ -8,7 +17,6 @@ import { authApi } from '../../lib/services';
  */
 export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
   const navigate = useNavigate();
-  const location = useLocation();
 
   async function handleLogout() {
     await authApi.logout(); // Requirement 13.6
@@ -19,13 +27,12 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
   const today = new Date().toLocaleDateString('en-GB', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
   });
-  const isHome = location.pathname === '/dashboard';
 
   return (
     <div className="app-shell">
       <div className="utility-bar">
         <div className="utility-inner">
-          <span className="hide-sm">Last login: this session · {today}</span>
+          <span className="hide-sm">Signed in · {today}</span>
           <CallbackLink />
         </div>
       </div>
@@ -33,9 +40,9 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
       <header className="brandbar">
         <div className="brandbar-inner">
           <div className="brand">
-            <span className="brand-mark">৳</span>
+            <img src="/favicon.svg" alt="" className="brand-mark" />
             <span className="brand-name">
-              <strong>Barclays Private Bank</strong>
+              <strong>{BRAND.name}</strong>
               <span>Internet Banking</span>
             </span>
           </div>
@@ -50,26 +57,14 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
       </header>
 
       <div className="body-wrap">
-        <nav className="sidebar">
-          <div className="sidebar-group">
-            <div className="sidebar-group-title">Main Menu</div>
-            <a className={`nav-item ${isHome ? 'active' : ''}`} onClick={() => navigate('/dashboard')}>
-              <span className="nav-ico">▤</span> Account Summary
-            </a>
-            <a className={`nav-item ${location.pathname.startsWith('/dashboard/accounts') ? 'active' : ''}`}
-               onClick={() => navigate('/dashboard')}>
-              <span className="nav-ico">⇄</span> Fund Transfer
-            </a>
-            <a className="nav-item" onClick={() => navigate('/dashboard')}>
-              <span className="nav-ico">▫</span> Transaction History
-            </a>
-          </div>
-          <div className="sidebar-group">
-            <div className="sidebar-group-title">Support</div>
-            <a className="nav-item" href="#" onClick={(e) => e.preventDefault()}>
-              <span className="nav-ico">☎</span> Contact Bank
-            </a>
-          </div>
+        <nav className="sidebar" aria-label="Internet banking">
+          <div className="sidebar-group-title">Main Menu</div>
+          {NAV.map(([to, icon, label, short]) => (
+            <NavLink key={to} to={to} end={to === '/dashboard'} className="nav-item">
+              <Icon name={icon} size={18} />
+              <span className="nav-long">{label}</span><span className="nav-short">{short}</span>
+            </NavLink>
+          ))}
         </nav>
 
         <main className="content">
@@ -79,8 +74,8 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} Barclays Private Bank Ltd. All rights reserved.</span>
-          <span>Secured with 256-bit encryption</span>
+          <span>© {new Date().getFullYear()} {BRAND.name} demonstration build</span>
+          <span>Not a real bank</span>
         </div>
       </footer>
     </div>
