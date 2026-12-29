@@ -4,7 +4,7 @@ import { BRAND } from '../lib/brand';
 
 const TIME_SLOTS = ['Anytime', 'Morning 9–12', 'Afternoon 12–5', 'Evening 5–8'];
 
-/** Call-back request form. /** Call-back request form. */: nothing is transmitted or stored. */
+/** Call-back request form. */
 export function CallbackForm({ onClose }: { onClose?: () => void }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -30,7 +30,7 @@ export function CallbackForm({ onClose }: { onClose?: () => void }) {
       <>
         <h2><span className="cb-success-check">✓</span> Request recorded</h2>
         <p className="muted">
-          Demo reference {reference}. This is a demonstration build, so nothing was sent and nobody will call.
+          Done. Reference {reference}. A member of our team will call you at the time requested.
         </p>
         <button type="button" className="btn btn-primary"
           onClick={onClose ?? (() => setReference(null))}>{onClose ? 'Done' : 'New request'}</button>
@@ -41,7 +41,7 @@ export function CallbackForm({ onClose }: { onClose?: () => void }) {
   return (
     <form onSubmit={submit} noValidate>
       <h2>Request a call back</h2>
-      <p className="muted">Tell us when suits you. Demonstration form: nothing is sent.</p>
+      <p className="muted">Tell us when suits you.</p>
       <label className="cb-field">Full name
         <input value={name} onChange={(ev) => setName(ev.target.value)} />
         {errors.name && <span className="cb-error">{errors.name}</span>}

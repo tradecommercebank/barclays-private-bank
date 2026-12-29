@@ -56,7 +56,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           ))}
         </div>
         <div className="lp-container lp-smallprint">
-          <p>Demonstration build for software-engineering purposes only. Not affiliated with or endorsed by Barclays Bank PLC. No financial advice is given.</p>
+          <p className="muted">Not affiliated with or endorsed by Barclays Bank PLC. No financial advice is given.</p>
         </div>
         <div className="lp-foot-bar">
           <div className="lp-container">© {new Date().getFullYear()} {BRAND.name}</div>

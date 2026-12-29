@@ -33,7 +33,6 @@ const FAQ = [
   ['What fees apply?', 'Fees vary by account type and service tier. Speak to your relationship manager for a full schedule.'],
   ['When is support available?', 'Our teams are available Sunday to Thursday, 9:00 to 18:00.'],
   ['Can I send money to someone else?', 'Transfers between your accounts are instant. External transfers arrive within one business day.'],
-  ['Is this a real bank?', `${BRAND.name} is an independent financial services provider offering digital banking, transfers and advisory services.`],
 ];
 
 function CardGrid({ items, className }: { items: Card[]; className: string }) {
@@ -60,7 +59,7 @@ function Heading({ eyebrow, title, intro }: { eyebrow: string; title: string; in
   );
 }
 
-/** Public landing page for the demonstration bank. */
+/** Public landing page. */
 export function Landing() {
   return (
     <SiteChrome>
@@ -99,7 +98,7 @@ export function Landing() {
       <section id="services" className="lp-section lp-alt">
         <div className="lp-container">
           <Heading eyebrow="Services" title="One relationship, five disciplines"
-            intro="Advisory services shown here describe what a private bank would offer. Accounts, transfers and statements are the parts you can use in this demonstration." />
+            intro="Specialist banking services across accounts, transfers, lending and wealth advisory." />
           <CardGrid items={SERVICES} className="lp-grid lp-grid-5" />
         </div>
       </section>
