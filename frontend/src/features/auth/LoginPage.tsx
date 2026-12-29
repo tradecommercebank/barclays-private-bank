@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { Button, DemoBanner, Input, Notice, Panel } from '../../components/ui';
+import { Button, Input, Notice, Panel } from '../../components/ui';
 import { authApi } from '../../lib/services';
 import { BRAND } from '../../lib/brand';
 

@@ -1,6 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Icon, IconName } from '../../components/icons';
-import { DemoBanner } from '../../components/ui';
 import { BRAND } from '../../lib/brand';
 import CallbackLink from '../../components/CallbackRequestModal';
 import { authApi } from '../../lib/services';
