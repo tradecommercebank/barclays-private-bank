@@ -138,3 +138,14 @@
   .pb-login { padding: 10px 14px; font-size: 13px; }
   .pb-top .pb-wrap span { display: none; }
 }
+
+/* ============================================================
+   11. Contrast — guaranteed win over base h1..h3 and .pb a
+   ============================================================ */
+.pb h1, .pb h2, .pb h3, .pb h4, .pb h5 { color: #fff !important; }
+.pb .pb-hero h1 { color: #fff !important; }
+.pb .pb-hero h1 span { color: var(--sky) !important; }
+.pb .pb-btn, .pb a.pb-btn { color: var(--navy) !important; background: #fff !important; }
+.pb .pb-btn:hover, .pb a.pb-btn:hover { color: var(--navy) !important; background: #E8F1F7 !important; }
+.pb .pb-tile h3 { color: #fff !important; }
+.pb .pb-tile:hover h3 { color: var(--cyan) !important; }
