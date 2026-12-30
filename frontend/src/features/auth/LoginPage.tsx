@@ -46,7 +46,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
           <Link to="/" className="login-logo">
             <img src="/logo.svg" alt={`${BRAND.name} home`} />
           </Link>
-          <Panel title={mode === 'login' ? 'Private Bank online' : 'Open an Account'}>
+          <Panel title={mode === 'login' ? 'Private Bank online' : 'Enquire about an account'}>
             <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
               <p className="login-hero">
                 {mode === 'login'
@@ -79,14 +79,14 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
 
               <div className="row login-switch">
                 <span className="muted">
-                  {mode === 'login' ? 'Not registered yet?' : 'Already have an account?'}
+                  {mode === 'login' ? '' : 'Already have an account?'}
                 </span>
                 <Link
                   className="btn btn-secondary btn-sm"
                   to={mode === 'login' ? '/register' : '/login'}
                   onClick={() => setError(null)}
                 >
-                  {mode === 'login' ? 'Open an Account' : 'Back to Sign In'}
+                  {mode === 'login' ? 'Enquire about an account' : 'Back to Sign In'}
                 </Link>
               </div>
             </form>
