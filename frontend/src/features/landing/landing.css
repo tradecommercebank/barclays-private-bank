@@ -210,3 +210,14 @@
   object-position: 50% 50%;
 }
 .pb-hero { align-items: stretch; }
+
+/* ============================================================
+   14. Log in chooser — own the variables it relies on
+   ============================================================ */
+.pbl {
+  --navy: #0A1A33;
+  --muted: #A9B7CC;
+  background: var(--navy);
+  color: #fff;
+  min-height: 100vh;
+}
