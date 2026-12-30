@@ -43,7 +43,7 @@
           </p>
 
           <div className="pb-tiles">
-            <a className="pb-tile" href="#">
+            <a className="pb-tile" href="/private-bank-wm">
               <img src="/img/pb-tile-1.jpg" alt="" />
               <h3>Private Bank</h3>
               <p>Serving some of the world’s most influential individuals and their families, alongside
@@ -55,7 +55,7 @@
               </ul>
             </a>
 
-            <a className="pb-tile" href="#">
+            <a className="pb-tile" href="/international-banking">
               <img src="/img/pb-tile-2.jpg" alt="" />
               <h3>International Banking</h3>
               <p>For international clients, expats or those moving to the UK, our International Banking
@@ -66,7 +66,7 @@
               </ul>
             </a>
 
-            <a className="pb-tile" href="#">
+            <a className="pb-tile" href="https://www.barclays.co.uk/premier-banking/premier-wealth-management/">
               <img src="/img/pb-tile-3.jpg" alt="" />
               <h3>Premier Wealth Management</h3>
               <p>Financial planning, advice and investing services to support your financial goals.
@@ -140,3 +140,4 @@
     </div>
   );
 }
+
