@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import './app.css';
 import { tokenStore } from './lib/tokenStore';
-import { Landing } from './features/landing/Landing';
+import Landing from './features/landing/Landing';
 import { LoginPage } from './features/auth/LoginPage';
 import { DashboardLayout } from './features/dashboard/DashboardLayout';
 import { DashboardHome } from './features/dashboard/DashboardHome';
@@ -72,3 +72,4 @@ export function App() {
     </QueryClientProvider>
   );
 }
+
