@@ -199,3 +199,14 @@
   .pbl-wrap { padding: 40px 20px 56px; }
   .pbl-lead { margin-bottom: 32px; }
 }
+
+/* ============================================================
+   13. Hero — show the whole photograph, never zoom the figure
+   ============================================================ */
+.pb-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.pb-hero { align-items: stretch; }
