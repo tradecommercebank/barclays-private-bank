@@ -244,3 +244,23 @@
   .lp-hero-copy h1 { max-width: none; }
   .lp-heading h2, .lp-heading p { max-width: none; }
 }
+
+/* ============================================================
+   7. Official Barclays lockup (391x66, ~5.9:1)
+   ============================================================ */
+.lp-header img[src*="logo"],
+.lp-brand img,
+header img[src*="logo"] {
+  height: 40px;
+  width: auto;
+  max-width: none;
+  display: block;
+}
+.lp-footer img[src*="logo"],
+footer img[src*="logo"] {
+  height: 32px;
+  width: auto;
+}
+@media (max-width: 600px) {
+  .lp-header img[src*="logo"], .lp-brand img, header img[src*="logo"] { height: 32px; }
+}
