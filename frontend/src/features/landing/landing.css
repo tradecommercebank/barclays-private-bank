@@ -127,4 +127,73 @@
   .lp-cta .lp-btn { width: 100%; }
   .lp-footer-grid { grid-template-columns: 1fr 1fr; }
   .lp-foot-bar { flex-direction: column; gap: var(--space-2); }
+}/* ============================================================
+   Barclays photography
+   Images live in frontend/public/img/ and resolve as /img/...
+   ============================================================ */
+
+/* 1. Hero — full-bleed photo, white type on top */
+.lp-hero {
+  background: #00395D url('/img/hero.jpg') center / cover no-repeat;
+  border-bottom: 0;
 }
+.lp-hero-inner { grid-template-columns: 1fr; gap: 0; }
+.lp-hero-art { display: none; }          /* hide the SVG illustration */
+.lp-hero-copy { max-width: 620px; }
+.lp-hero-copy h1 { color: #fff; }
+.lp-hero-copy p { color: rgba(255, 255, 255, 0.9); }
+.lp-hero .lp-eyebrow { color: #6FD3F7; }
+.lp-hero .lp-btn-outline { background: transparent; color: #fff; border-color: #fff; }
+.lp-hero .lp-btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* 2. Service tiles — photo on top, no card chrome, no icon square */
+#services .lp-card {
+  border: 0; box-shadow: none; padding: 0; background: transparent;
+}
+#services .lp-card:hover {
+  transform: none; box-shadow: none; border-color: transparent;
+}
+#services .lp-card .lp-card-icon { display: none; }
+#services .lp-card::before {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #E8EEF2;              /* pale grey shows if a file is missing */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin-bottom: var(--space-4);
+}
+#services .lp-card:nth-child(1)::before { background-image: url('/img/tile-private-bank.jpg'); }
+#services .lp-card:nth-child(2)::before { background-image: url('/img/tile-intl-banking.jpg'); }
+#services .lp-card:nth-child(3)::before { background-image: url('/img/tile-wealth.jpg'); }
+
+/* 3. Experts band — photo behind a navy scrim */
+.lp-dark {
+  background:
+    linear-gradient(rgba(0, 57, 93, 0.78), rgba(0, 57, 93, 0.78)),
+    url('/img/experts.jpg') center / cover no-repeat;
+}
+
+/* 4. Digital services — device photo above the heading */
+#digital .lp-heading::before {
+  content: '';
+  display: block;
+  aspect-ratio: 16 / 7;
+  background: url('/img/laptop-mobile.png') center / contain no-repeat;
+  margin-bottom: var(--space-5);
+}/* --- hero legibility + height --- */
+.lp-hero {
+  background:
+    linear-gradient(90deg, rgba(0,43,69,0.92) 0%, rgba(0,43,69,0.78) 42%, rgba(0,43,69,0.30) 100%),
+    #00395D url('/img/hero.jpg') center / cover no-repeat;
+}
+.lp-hero-inner {
+  min-height: 560px;
+  align-items: center;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.lp-hero-copy h1 { text-shadow: 0 2px 28px rgba(0, 30, 50, 0.45); }
+.lp-hero-copy .accent { color: #6FD3F7; }

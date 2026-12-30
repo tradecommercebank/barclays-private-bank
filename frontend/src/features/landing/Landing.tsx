@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Icon, IconName } from '../../components/icons';
 import { BRAND } from '../../lib/brand';
 import { HeroArt } from './HeroArt';
@@ -10,7 +10,7 @@ const SERVICES: Card[] = [
   {
     icon: 'building',
     title: 'Private Bank',
-    text: 'For some of the world\u2019s most influential individuals and their families, alongside Trusts, Charities and Family Offices. An investment portfolio of at least \u00a33 million (or local currency equivalent) in the UK, or at least \u00a35 million to invest in other jurisdictions.',
+    text: 'For some of the world's most influential individuals and their families, alongside Trusts, Charities and Family Offices. An investment portfolio of at least \u00a33 million (or local currency equivalent) in the UK, or at least \u00a35 million to invest in other jurisdictions.',
   },
   {
     icon: 'exchange',
@@ -111,7 +111,7 @@ export function Landing() {
             <Heading
               eyebrow="Our services"
               title="Choose the service that fits your circumstances"
-              intro="Serving some of the world\u2019s most influential individuals and their families, alongside Trusts, Charities and Family Offices, our global Private Bank can help you protect and grow your wealth."
+              intro="Serving some of the world's most influential individuals and their families, alongside Trusts, Charities and Family Offices, our global Private Bank can help you protect and grow your wealth."
             />
             <CardGrid items={SERVICES} className="lp-grid-3" />
           </div>
