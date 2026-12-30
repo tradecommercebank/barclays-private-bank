@@ -26,3 +26,6 @@ Thumbs.db
 .kiro/
 
 frontend/tsconfig.tsbuildinfo
+
+.vercel
+.env*
