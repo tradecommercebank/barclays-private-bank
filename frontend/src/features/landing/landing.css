@@ -207,4 +207,40 @@
     padding-top: var(--space-7);
     padding-bottom: var(--space-7);
   }
+}/* ============================================================
+   6. Parity pass — mirrors privatebank.barclays.com
+   ============================================================ */
+
+/* Empty eyebrow="" / intro="" slots collapse instead of leaving a gap */
+.lp-eyebrow:empty, .lp-heading p:empty { display: none; }
+
+/* Hero: heading + one CTA, no intro copy */
+.lp-hero-copy h1 { max-width: 16ch; font-size: clamp(34px, 4.4vw, 56px); margin-bottom: 0; }
+.lp-hero-copy p { display: none; }
+.lp-hero .lp-cta { margin-top: var(--space-6); }
+.lp-hero .lp-cta .lp-btn-outline { display: none; }
+.lp-hero .lp-btn-primary { background: #fff; color: var(--brand-dark); border-color: #fff; }
+.lp-hero .lp-btn-primary:hover { background: #E8F1F7; color: var(--brand-dark); }
+
+/* Headings: left-aligned, like the real page */
+.lp-heading { text-align: left; margin-left: 0; }
+.lp-heading h2 { max-width: 22ch; }
+.lp-heading p { max-width: 68ch; }
+
+/* Service tiles: serif titles; pre-line so the bullet lines render */
+#services .lp-card h3 { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; }
+#services .lp-card p { white-space: pre-line; }
+
+/* Experts band: the risk line is bold white */
+.lp-dark strong, .lp-dark b { color: #fff; }
+
+/* Important information: one muted numbered line */
+.lp-section ol { max-width: 68ch; margin: 0; padding-left: var(--space-5); font-size: var(--text-base); line-height: 1.7; color: var(--text-muted); }
+
+/* Digital: two text links, left-aligned */
+#digital .lp-cta { justify-content: flex-start; margin-top: var(--space-4); }
+
+@media (max-width: 600px) {
+  .lp-hero-copy h1 { max-width: none; }
+  .lp-heading h2, .lp-heading p { max-width: none; }
 }

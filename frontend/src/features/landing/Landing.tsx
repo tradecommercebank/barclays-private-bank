@@ -1,6 +1,6 @@
-﻿import { Link } from 'react-router-dom';
+﻿import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon, IconName } from '../../components/icons';
-import { BRAND } from '../../lib/brand';
 import { SiteChrome } from './SiteChrome';
 
 type Card = { icon: IconName; title: string; text: string };
@@ -9,33 +9,19 @@ const SERVICES: Card[] = [
   {
     icon: 'building',
     title: 'Private Bank',
-    text: 'For some of the world’s most influential individuals and their families, alongside Trusts, Charities and Family Offices. An investment portfolio of at least £3 million (or local currency equivalent) in the UK, or at least £5 million to invest in other jurisdictions.',
+    text: 'Serving some of the world’s most influential individuals and their families, alongside Trusts, Charities and Family Offices, our global Private Bank can help if you:\n\n• Can establish an investment portfolio of at least £3 million (or local currency equivalent) in the UK, or\n• Have at least £5 million (or local currency equivalent) to invest in other jurisdictions.',
   },
   {
     icon: 'exchange',
     title: 'International Banking',
-    text: 'For international clients, expats and those moving to the UK. Live internationally or be a foreign national in the UK, with £100,000 (or local currency equivalent) in savings and/or investments.',
+    text: 'For international clients, expats or those moving to the UK, our International Banking team are here to help make managing your wealth overseas simpler if you:\n\n• Live internationally or are a foreign national in the UK\n• Have £100,000 (or local currency equivalent) in savings and/or investments.',
   },
   {
     icon: 'compass',
     title: 'Premier Wealth Management',
-    text: 'Financial planning, advice and investing services to support your financial goals — whether you are thinking about retirement, supporting your family, or making sure your money works as hard as possible.',
+    text: 'Financial planning, advice and investing services to support your financial goals. Whether you’re thinking about retirement, supporting your family, or ensuring your money works as hard as possible, we’re here to help you make confident decisions.',
   },
 ];
-
-const DIGITAL: Card[] = [
-  {
-    icon: 'bolt',
-    title: 'Online services',
-    text: 'Access your bank accounts and investments, anytime and anywhere, with safe, secure and simple-to-use online banking.',
-  },
-  {
-    icon: 'ledger',
-    title: 'The Barclays app',
-    text: 'Check balances, move money and review statements from your phone.',
-  },
-];
-
 
 function CardGrid({ items, className }: { items: Card[]; className: string }) {
   return (
@@ -53,12 +39,20 @@ function CardGrid({ items, className }: { items: Card[]; className: string }) {
   );
 }
 
-function Heading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
+function Heading({
+  eyebrow,
+  title,
+  intro,
+}: {
+  eyebrow?: string;
+  title: string;
+  intro?: ReactNode;
+}) {
   return (
     <div className="lp-heading">
-      <span className="lp-eyebrow">{eyebrow}</span>
+      {eyebrow ? <span className="lp-eyebrow">{eyebrow}</span> : null}
       <h2>{title}</h2>
-      <p>{intro}</p>
+      {intro ? <p>{intro}</p> : null}
     </div>
   );
 }
@@ -71,21 +65,12 @@ export function Landing() {
         <section className="lp-hero">
           <div className="lp-container lp-hero-inner">
             <div className="lp-hero-copy">
-              <span className="lp-eyebrow">{BRAND.name}</span>
               <h1>
                 Private Bank and <span className="accent">Wealth Management</span>
               </h1>
-              <p>
-                Barclays offers a comprehensive range of investment, banking, lending and wealth
-                advisory services for clients in the UK and internationally. To discover how we can
-                help you protect and grow your wealth, please choose from the options below.
-              </p>
               <div className="lp-cta">
                 <Link className="lp-btn lp-btn-primary lp-btn-lg" to="/contact">
                   Contact us
-                </Link>
-                <Link className="lp-btn lp-btn-outline lp-btn-lg" to="/login">
-                  Internet Banking Login
                 </Link>
               </div>
             </div>
@@ -95,9 +80,18 @@ export function Landing() {
         <section className="lp-section" id="services">
           <div className="lp-container">
             <Heading
-              eyebrow="Our services"
-              title="Choose the service that fits your circumstances"
-              intro="Serving some of the world’s most influential individuals and their families, alongside Trusts, Charities and Family Offices, our global Private Bank can help you protect and grow your wealth."
+              title="Our services"
+              intro={
+                <>
+                  Barclays offers a comprehensive range of investment, banking, lending and wealth
+                  advisory services for clients in the UK and internationally
+                  <sup>
+                    <a href="#info">(1)</a>
+                  </sup>
+                  . To discover how we can help you protect and grow your wealth, please choose from
+                  the options below.
+                </>
+              }
             />
             <CardGrid items={SERVICES} className="lp-grid-3" />
           </div>
@@ -106,15 +100,15 @@ export function Landing() {
         <section className="lp-section lp-dark" id="experts">
           <div className="lp-container">
             <div className="lp-heading">
-              <span className="lp-eyebrow">Our experts</span>
               <h2>Discuss your financial needs with our experts</h2>
               <p>Speak to one of our teams to find out how we can help you achieve your goals.</p>
             </div>
             <figure className="lp-quote">
               <blockquote>
-                Investments can fall as well as rise in value. Your capital may be at risk.
+                <strong>
+                  Investments can fall as well as rise in value. Your capital may be at risk.
+                </strong>
               </blockquote>
-              <figcaption>Speak to your relationship manager before any decision is taken.</figcaption>
             </figure>
             <div className="lp-cta lp-cta-center">
               <Link className="lp-btn lp-btn-outline lp-btn-lg" to="/contact">
@@ -127,29 +121,32 @@ export function Landing() {
         <section className="lp-section lp-alt" id="digital">
           <div className="lp-container">
             <Heading
-              eyebrow="Digital services"
               title="Flexible banking on the move"
               intro="Access your bank accounts and investments, anytime and anywhere, with our safe, secure and simple-to-use online services and mobile app."
             />
-            <CardGrid items={DIGITAL} className="lp-grid-3" />
+            <div className="lp-cta">
+              <Link className="lp-btn lp-btn-primary" to="/digital-services">
+                Digital services
+              </Link>
+              <Link className="lp-btn lp-btn-outline" to="/digital-services/the-barclays-app">
+                The Barclays app
+              </Link>
+            </div>
           </div>
         </section>
 
         <section className="lp-section" id="info">
           <div className="lp-container">
-            <Heading
-              eyebrow="Important information"
-              title="Before you apply"
-              intro="Minimum balance requirements may vary by region, product and service."
-            />
-            <p className="lp-note">
-              1. Investments can fall as well as rise in value. Your capital may be at risk.
-            </p>
+            <Heading title="Important information" />
+            <ol>
+              <li>
+                Minimum balance requirements may vary by region, product and service{' '}
+                <a href="#services">(Return to reference)</a>
+              </li>
+            </ol>
           </div>
         </section>
       </div>
     </SiteChrome>
   );
 }
-
-
