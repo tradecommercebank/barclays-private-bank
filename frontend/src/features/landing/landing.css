@@ -276,3 +276,15 @@ footer img[src*="logo"] { height: 34px; width: auto; }
 @media (max-width: 600px) {
   .lp-header img[src*="logo"], .lp-brand img, header img[src*="logo"] { height: 34px; }
 }
+
+/* ============================================================
+   9. Full lockup (eagle + BARCLAYS, 540x100 ~ 5.4:1)
+   ============================================================ */
+.lp-header img[src*="logo"],
+.lp-brand img,
+header img[src*="logo"] { height: 28px; width: auto; max-width: none; display: block; }
+.lp-footer img[src*="logo"],
+footer img[src*="logo"] { height: 24px; width: auto; }
+@media (max-width: 600px) {
+  .lp-header img[src*="logo"], .lp-brand img, header img[src*="logo"] { height: 24px; }
+}
