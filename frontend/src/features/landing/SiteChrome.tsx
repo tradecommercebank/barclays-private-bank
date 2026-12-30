@@ -4,14 +4,13 @@ import { BRAND } from '../../lib/brand';
 import './landing.css';
 
 /** ⬇️ EDIT THIS ONE LINE — your Swiss branch address. */
-const SWISS_ADDRESS = ['Barclays Private Bank', 'Bahnhofstrasse 00', '8001 Z\u00fcrich, Switzerland'];
+const SWISS_ADDRESS = ['Barclays Private Bank', 'Beethovenstrasse 19', '8002 Zürich, Switzerland'];
 
 const NAV = [
   ['Services', 'services'],
   ['Our experts', 'experts'],
   ['Digital banking', 'digital'],
   ['Important information', 'info'],
-  ['FAQ', 'faq'],
 ] as const;
 
 const COLUMNS: [string, [string, string][]][] = [
@@ -35,7 +34,6 @@ const COLUMNS: [string, [string, string][]][] = [
     'Support',
     [
       ['Contact us', '/contact'],
-      ['Questions', '/#faq'],
       ['Important information', '/#info'],
     ],
   ],
@@ -117,7 +115,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             <span>
               © {new Date().getFullYear()} {BRAND.name}
             </span>
-            <span>Minimum balance requirements may vary by region, product and service.</span>
           </div>
         </div>
       </footer>

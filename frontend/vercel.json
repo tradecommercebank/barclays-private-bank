@@ -7,6 +7,9 @@
       "source": "/api/:path*",
       "destination": "https://ledger-core-banking-api.onrender.com/api/:path*"
     },
-    { "source": "/:path*", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|img/|assets/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
   ]
 }

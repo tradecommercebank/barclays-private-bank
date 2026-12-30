@@ -1,7 +1,6 @@
 ﻿import { Link } from 'react-router-dom';
 import { Icon, IconName } from '../../components/icons';
 import { BRAND } from '../../lib/brand';
-import { HeroArt } from './HeroArt';
 import { SiteChrome } from './SiteChrome';
 
 type Card = { icon: IconName; title: string; text: string };
@@ -10,17 +9,17 @@ const SERVICES: Card[] = [
   {
     icon: 'building',
     title: 'Private Bank',
-    text: 'For some of the world\u2019s most influential individuals and their families, alongside Trusts, Charities and Family Offices. An investment portfolio of at least \u00a33 million (or local currency equivalent) in the UK, or at least \u00a35 million to invest in other jurisdictions.',
+    text: 'For some of the world’s most influential individuals and their families, alongside Trusts, Charities and Family Offices. An investment portfolio of at least £3 million (or local currency equivalent) in the UK, or at least £5 million to invest in other jurisdictions.',
   },
   {
     icon: 'exchange',
     title: 'International Banking',
-    text: 'For international clients, expats and those moving to the UK. Live internationally or be a foreign national in the UK, with \u00a3100,000 (or local currency equivalent) in savings and/or investments.',
+    text: 'For international clients, expats and those moving to the UK. Live internationally or be a foreign national in the UK, with £100,000 (or local currency equivalent) in savings and/or investments.',
   },
   {
     icon: 'compass',
     title: 'Premier Wealth Management',
-    text: 'Financial planning, advice and investing services to support your financial goals \u2014 whether you are thinking about retirement, supporting your family, or making sure your money works as hard as possible.',
+    text: 'Financial planning, advice and investing services to support your financial goals — whether you are thinking about retirement, supporting your family, or making sure your money works as hard as possible.',
   },
 ];
 
@@ -35,20 +34,8 @@ const DIGITAL: Card[] = [
     title: 'The Barclays app',
     text: 'Check balances, move money and review statements from your phone. Every entry carries its running balance, derived from an append-only ledger.',
   },
-  {
-    icon: 'lock',
-    title: 'Secure by design',
-    text: 'Short-lived access tokens, Argon2id password hashes, and a sign-in that locks temporarily after repeated failed attempts.',
-  },
 ];
 
-const FAQ: [string, string][] = [
-  ['How do I open an account?', 'Choose \u201cOpen an Account\u201d, register with an email address and a password of at least 12 characters with a letter and a number, then open an account in the currency you want from your dashboard.'],
-  ['What are the minimum balances?', 'Minimum balance requirements may vary by region, product and service. Private Bank clients typically hold \u00a33 million in the UK or \u00a35 million in other jurisdictions; International Banking clients hold \u00a3100,000.'],
-  ['Are there transfer limits?', 'A transfer can use your available balance plus any arranged overdraft on the source account. Both accounts must be in the same currency.'],
-  ['What fees apply?', 'Fees vary by account type and service tier. Speak to your relationship manager for a full schedule.'],
-  ['When is support available?', 'Our teams are available Sunday to Thursday, 9:00 to 18:00.'],
-];
 
 function CardGrid({ items, className }: { items: Card[]; className: string }) {
   return (
@@ -102,7 +89,6 @@ export function Landing() {
                 </Link>
               </div>
             </div>
-            <HeroArt />
           </div>
         </section>
 
@@ -111,7 +97,7 @@ export function Landing() {
             <Heading
               eyebrow="Our services"
               title="Choose the service that fits your circumstances"
-              intro="Serving some of the world\u2019s most influential individuals and their families, alongside Trusts, Charities and Family Offices, our global Private Bank can help you protect and grow your wealth."
+              intro="Serving some of the world’s most influential individuals and their families, alongside Trusts, Charities and Family Offices, our global Private Bank can help you protect and grow your wealth."
             />
             <CardGrid items={SERVICES} className="lp-grid-3" />
           </div>
@@ -160,24 +146,6 @@ export function Landing() {
               1. Minimum balance requirements may vary by region, product and service. 2. Investments
               can fall as well as rise in value. Your capital may be at risk.
             </p>
-          </div>
-        </section>
-
-        <section className="lp-section lp-alt" id="faq">
-          <div className="lp-container">
-            <Heading
-              eyebrow="Questions"
-              title="Frequently asked questions"
-              intro="A few things clients ask us most often."
-            />
-            <div className="lp-faq">
-              {FAQ.map(([q, a]) => (
-                <details key={q}>
-                  <summary>{q}</summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
           </div>
         </section>
       </div>
