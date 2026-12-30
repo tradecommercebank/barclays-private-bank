@@ -32,7 +32,7 @@ const DIGITAL: Card[] = [
   {
     icon: 'ledger',
     title: 'The Barclays app',
-    text: 'Check balances, move money and review statements from your phone.,
+    text: 'Check balances, move money and review statements from your phone.',
   },
 ];
 
