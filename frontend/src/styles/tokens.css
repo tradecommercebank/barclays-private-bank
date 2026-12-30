@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Private-bank aesthetic:
  * deep navy authority, vivid #006DE3 actions, airy white surfaces,
  * generous rounded corners, soft shadows.
@@ -17,9 +17,9 @@
   --text-2xl: 30px;
 
   /* Brand */
-  --brand: #006de3;          /* Primary blue: buttons, links, highlights */
-  --brand-dark: #010f74;     /* Deep Navy — headers, hero bands, footers   */
-  --brand-darker: #000b52;   /* Darkest navy — hover/pressed states        */
+  --brand: #00AEEF;          /* Primary blue: buttons, links, highlights */
+  --brand-dark: #00395D;     /* Deep Navy — headers, hero bands, footers   */
+  --brand-darker: #002B45;   /* Darkest navy — hover/pressed states        */
   --brand-line: #4d8fe0;     /* Soft blue divider lines                    */
   --accent-red: #d8232a;     /* Kept for negative/error semantics          */
   --accent-red-dark: #b71c23;
