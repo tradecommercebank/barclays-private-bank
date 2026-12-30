@@ -196,4 +196,15 @@
   padding-bottom: var(--space-8);
 }
 .lp-hero-copy h1 { text-shadow: 0 2px 28px rgba(0, 30, 50, 0.45); }
-.lp-hero-copy .accent { color: #6FD3F7; }
+.lp-hero-copy .accent { color: #6FD3F7; }#digital .lp-grid-3 { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin-left: auto; margin-right: auto; }/* 5. Digital grid — keep 2-up on desktop, collapse on phones.
+   #digital .lp-grid-3 outranks the plain .lp-grid-3 media queries above,
+   so the collapse has to be restated with the same specificity. */
+@media (max-width: 600px) {
+  #digital .lp-grid-3 { grid-template-columns: 1fr; max-width: none; }
+}@media (max-width: 600px) {
+  .lp-hero-inner {
+    min-height: 0;
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+}
