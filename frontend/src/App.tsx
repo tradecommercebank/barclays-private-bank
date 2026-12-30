@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from
 import './app.css';
 import { tokenStore } from './lib/tokenStore';
 import Landing from './features/landing/Landing';
+import LogIn from './features/landing/LogIn';
 import { LoginPage } from './features/auth/LoginPage';
 import { DashboardLayout } from './features/dashboard/DashboardLayout';
 import { DashboardHome } from './features/dashboard/DashboardHome';
@@ -49,6 +50,8 @@ export function App() {
             path="/"
             element={authed ? <Navigate to="/dashboard" replace /> : <Landing />}
           />
+          <Route path="/support-and-information/log-in" element={<LogIn />} />
+          <Route path="/log-in" element={<LogIn />} />
           <Route path="/login" element={<LoginPage key="login" onAuthed={() => setAuthed(true)} />} />
           <Route path="/register" element={<LoginPage key="register" mode="register" onAuthed={() => setAuthed(true)} />} />
           <Route path="/contact" element={<PublicContactPage />} />
