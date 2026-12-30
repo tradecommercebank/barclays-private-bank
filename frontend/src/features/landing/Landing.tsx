@@ -143,8 +143,7 @@ export function Landing() {
               intro="Minimum balance requirements may vary by region, product and service."
             />
             <p className="lp-note">
-              1. Minimum balance requirements may vary by region, product and service. 2. Investments
-              can fall as well as rise in value. Your capital may be at risk.
+              1. Investments can fall as well as rise in value. Your capital may be at risk.
             </p>
           </div>
         </section>
