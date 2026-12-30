@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { Button, Input, Notice, Panel } from '../../components/ui';
@@ -46,7 +46,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
           <Link to="/" className="login-logo">
             <img src="/logo.svg" alt={`${BRAND.name} home`} />
           </Link>
-          <Panel title={mode === 'login' ? 'Account Sign In' : 'Open an Account'}>
+          <Panel title={mode === 'login' ? 'Private Bank online' : 'Open an Account'}>
             <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
               <p className="login-hero">
                 {mode === 'login'
@@ -56,7 +56,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
 
               <Input
                 id="email"
-                label="User ID / Email"
+                label="Username"
                 type="email"
                 autoComplete="email"
                 placeholder="name@example.com"
