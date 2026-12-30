@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+﻿import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND } from '../../lib/brand';
 import './landing.css';
@@ -17,8 +17,8 @@ const COLUMNS: [string, [string, string][]][] = [
   [
     'Banking',
     [
-      ['Sign in', '/login'],
-      ['Open an account', '/register'],
+      ['Log in', '/support-and-information/log-in'],
+      ['Enquire about an account', '/register'],
       ['Digital banking', '/#digital'],
     ],
   ],
@@ -62,7 +62,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Link className="lp-btn lp-btn-primary lp-header-cta" to="/login">
+          <Link className="lp-btn lp-btn-primary lp-header-cta" to="/support-and-information/log-in">
             Internet Banking Login
           </Link>
         </div>
@@ -86,7 +86,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               <p>
                 <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
               </p>
-              <p>Support hours: Sunday to Thursday, 9:00 to 18:00</p>
             </div>
 
             {COLUMNS.map(([title, links]) => (
