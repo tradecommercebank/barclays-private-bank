@@ -112,7 +112,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
           <div className="lp-foot-bar">
             <span>
-              © {new Date().getFullYear()} {BRAND.name}
+              © {new Date().getFullYear()} {BRAND.name} · {BRAND.disclaimer}
             </span>
           </div>
         </div>

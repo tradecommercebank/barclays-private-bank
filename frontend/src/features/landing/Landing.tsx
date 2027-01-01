@@ -1,4 +1,6 @@
-﻿export default function Landing() {
+import { Link } from 'react-router-dom';
+
+export default function Landing() {
   return (
     <div className="pb">
 
@@ -43,7 +45,7 @@
           </p>
 
           <div className="pb-tiles">
-            <a className="pb-tile" href="/private-bank-wm">
+            <Link className="pb-tile" to="/#services">
               <img src="/img/pb-tile-1.jpg" alt="" />
               <h3>Private Bank</h3>
               <p>Serving some of the world’s most influential individuals and their families, alongside
@@ -53,9 +55,9 @@
                     equivalent) in the UK, or</li>
                 <li>Have at least £5 million (or local currency equivalent) to invest in other jurisdictions.</li>
               </ul>
-            </a>
+            </Link>
 
-            <a className="pb-tile" href="/international-banking">
+            <Link className="pb-tile" to="/#services">
               <img src="/img/pb-tile-2.jpg" alt="" />
               <h3>International Banking</h3>
               <p>For international clients, expats or those moving to the UK, our International Banking
@@ -64,7 +66,7 @@
                 <li>Live internationally or are a foreign national in the UK</li>
                 <li>Have £100,000 (or local currency equivalent) in savings and/or investments.</li>
               </ul>
-            </a>
+            </Link>
 
             <a className="pb-tile" href="https://www.barclays.co.uk/premier-banking/premier-wealth-management/">
               <img src="/img/pb-tile-3.jpg" alt="" />
@@ -100,8 +102,8 @@
               simple-to-use online services and mobile app.
             </p>
             <p className="pb-links">
-              <a href="/digital-services">Digital services</a>
-              <a href="/digital-services/the-barclays-app">The Barclays app</a>
+              <Link to="/#digital">Digital services</Link>
+              <Link to="/#digital">The Barclays app</Link>
             </p>
           </div>
           <img className="pb-side" src="/img/pb-digital.png" alt="" />
@@ -133,7 +135,7 @@
           <p className="pb-hours">
             Private Bank Client Services: Monday to Friday, 09:00 to 18:00 CET.
           </p>
-          <p className="pb-copy">© Barclays Bank (Suisse) SA. All rights reserved.</p>
+          <p className="pb-copy">© Barclays Bank (Suisse) SA. All rights reserved. · Not a real bank.</p>
         </div>
       </footer>
 

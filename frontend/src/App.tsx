@@ -50,6 +50,10 @@ export function App() {
             path="/"
             element={authed ? <Navigate to="/dashboard" replace /> : <Landing />}
           />
+          <Route path="/private-bank-wm" element={<Navigate to="/#services" replace />} />
+          <Route path="/international-banking" element={<Navigate to="/#services" replace />} />
+          <Route path="/digital-services" element={<Navigate to="/#digital" replace />} />
+          <Route path="/digital-services/the-barclays-app" element={<Navigate to="/#digital" replace />} />
           <Route path="/support-and-information/log-in" element={<LogIn />} />
           <Route path="/log-in" element={<LogIn />} />
           <Route path="/login" element={<LoginPage key="login" onAuthed={() => setAuthed(true)} />} />

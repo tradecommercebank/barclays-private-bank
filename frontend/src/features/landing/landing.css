@@ -82,7 +82,7 @@
 .pb-btn:hover { background: #E8F1F7; }
 
 /* ---------- sections ---------- */
-.pb-sec { padding: 84px 0; }
+.pb-sec { padding: 84px 0; scroll-margin-top: 78px; }
 .pb-alt { background: var(--navy-2); }
 .pb-dark { background: #08152B; }
 
@@ -131,8 +131,8 @@
 }
 @media (max-width: 600px) {
   .pb-wrap, .pb-hero-copy { padding: 0 20px; }
-  .pb-sec { padding: 56px 0; }
-  .pb-hero { min-height: 460px; }
+  .pb-sec { padding: 56px 0; scroll-margin-top: 66px; }
+  .pb-hero { min-height: 460px; background-position: 64% center; }
   .pb-head .pb-wrap { height: 66px; gap: 16px; }
   .pb-logo img { height: 24px; }
   .pb-login { padding: 10px 14px; font-size: 13px; }
@@ -179,6 +179,7 @@
   padding: 28px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .pbl-card h3 { font-size: 17px; font-weight: 600; margin: 0 0 12px; color: #fff; }
 .pbl-card p { color: var(--muted); font-size: 15px; line-height: 1.65; margin: 0 0 22px; }
@@ -198,6 +199,7 @@
 @media (max-width: 600px) {
   .pbl-wrap { padding: 40px 20px 56px; }
   .pbl-lead { margin-bottom: 32px; }
+  .pbl-card a { white-space: normal; }
 }
 
 /* ============================================================

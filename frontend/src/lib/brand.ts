@@ -4,4 +4,5 @@ export const BRAND = {
   short: 'Barclays',
   email: 'clientcare@privatebankbarclays.com',
   demoNotice: '',
+  disclaimer: 'Not a real bank',
 };

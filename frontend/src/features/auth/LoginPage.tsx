@@ -44,7 +44,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
       <div className="login-main">
         <div className="login-card">
           <Link to="/" className="login-logo">
-            <img src="/logo.svg" alt={`${BRAND.name} home`} />
+            <img src="/logo-dark.svg" alt={`${BRAND.name} home`} />
           </Link>
           <Panel title={mode === 'login' ? 'Private Bank online' : 'Enquire about an account'}>
             <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
@@ -99,8 +99,7 @@ export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: (
 
       <footer className="footer">
         <div className="footer-inner">
-          <span>© {new Date().getFullYear()} {BRAND.name}</span>
-          <span>Not a real bank</span>
+          <span>© {new Date().getFullYear()} {BRAND.name} · {BRAND.disclaimer}</span>
         </div>
       </footer>
     </div>
