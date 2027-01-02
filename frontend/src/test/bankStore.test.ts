@@ -77,12 +77,12 @@ describe('transfers', () => {
     expect(current.balance).toBe('48230.15');
   });
 
-  it('lets a transfer use the arranged overdraft', () => {
-    // 48,230.15 balance + 10,000 overdraft
-    const result = store.transfer('acc-current-chf', 'acc-savings-chf', '58000');
+  it('lets a transfer use the arranged overdraft up to available funds', () => {
+    // 48,230.15 balance + 10,000 overdraft - 770.00 held (pending payment and card authorisation)
+    const result = store.transfer('acc-current-chf', 'acc-savings-chf', '57000');
     expect(result.ok).toBe(true);
     const current = store.accountsForClient(store.DAVID_CLIENT_ID).find((a) => a.id === 'acc-current-chf')!;
-    expect(current.balance).toBe('-9769.85');
+    expect(current.balance).toBe('-8769.85');
   });
 });
 
@@ -155,6 +155,7 @@ describe('admin client records', () => {
       status: 'REVIEW',
       riskRating: 'LOW',
       notes: '',
+      language: 'English',
     });
     expect(created.ok).toBe(true);
     if (!created.ok) return;

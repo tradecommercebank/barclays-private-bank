@@ -4,7 +4,10 @@ import { Balance, Button, EmptyState, Money, Notice, Panel } from '../../compone
 import {
   ACCOUNT_TYPES,
   CURRENCIES,
+  LANGUAGES,
   SEGMENTS,
+  accountIban,
+  accountSummary,
   addAccountForClient,
   clientName,
   credentialsForClient,
@@ -29,6 +32,12 @@ import {
 } from '../../lib/bankStore';
 import { totalsByCurrency } from '../../lib/accounts';
 import { PageHeader } from '../dashboard/PageHeader';
+import { AdminLedgerPanel } from '../money/AdminLedgerPanel';
+import { CardsPanel } from '../money/CardsPanel';
+import { DocumentsPanel } from '../money/DocumentsPanel';
+import { LimitsPanel } from '../money/LimitsPanel';
+import { PayeesPanel } from '../money/PayeesPanel';
+import { UpcomingPanel } from '../money/UpcomingPanel';
 
 const EMPTY_CLIENT: ClientInput = {
   title: 'Mr',
@@ -49,6 +58,7 @@ const EMPTY_CLIENT: ClientInput = {
   status: 'REVIEW',
   riskRating: 'LOW',
   notes: '',
+  language: 'English',
 };
 
 function toInput(c: ClientRecord): ClientInput {
@@ -71,6 +81,7 @@ function toInput(c: ClientRecord): ClientInput {
     status: c.status,
     riskRating: c.riskRating,
     notes: c.notes,
+    language: c.language || 'English',
   };
 }
 
@@ -96,6 +107,7 @@ export function AdminClientEditor() {
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [tab, setTab] = useState<'record' | 'money'>('record');
 
   useEffect(() => {
     if (existing && existing.id !== loadedId) {
@@ -182,6 +194,18 @@ export function AdminClientEditor() {
         </div>
       )}
 
+      {existing && (
+        <div className="tab-bar" role="navigation" aria-label="Client record sections">
+          <button type="button" className={`tab${tab === 'record' ? ' active' : ''}`} aria-pressed={tab === 'record'} onClick={() => setTab('record')}>
+            Client record
+          </button>
+          <button type="button" className={`tab${tab === 'money' ? ' active' : ''}`} aria-pressed={tab === 'money'} onClick={() => setTab('money')}>
+            Money &amp; activity
+          </button>
+        </div>
+      )}
+
+      {(!existing || tab === 'record') && (
       <div className="admin-editor-grid">
         <form className="stack" onSubmit={handleSave} noValidate>
           <Panel title="Personal details">
@@ -260,6 +284,11 @@ export function AdminClientEditor() {
                   <option value="HIGH">HIGH</option>
                 </select>
               </Field>
+              <Field id="language" label="Language">
+                <select id="language" className="select" value={form.language} onChange={(e) => set('language', e.target.value)}>
+                  {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
+                </select>
+              </Field>
               <Field id="notes" label="Notes" span>
                 <textarea id="notes" className="input textarea" rows={4} value={form.notes} onChange={(e) => set('notes', e.target.value)} />
               </Field>
@@ -305,6 +334,19 @@ export function AdminClientEditor() {
           )}
         </div>
       </div>
+      )}
+
+      {existing && tab === 'money' && (
+        <div className="stack">
+          <AccountsPanel clientId={existing.id} />
+          <AdminLedgerPanel clientId={existing.id} />
+          <LimitsPanel key={existing.id} clientId={existing.id} />
+          <PayeesPanel clientId={existing.id} />
+          <CardsPanel clientId={existing.id} admin />
+          <UpcomingPanel clientId={existing.id} />
+          <DocumentsPanel client={existing} />
+        </div>
+      )}
     </div>
   );
 }
@@ -330,7 +372,9 @@ function AccountsPanel({ clientId }: { clientId: string }) {
         {accounts.length === 0 && editing === null && (
           <p className="muted">No accounts yet. Add the client's first account to get started.</p>
         )}
-        {accounts.map((a) => (
+        {accounts.map((a) => {
+          const summary = accountSummary(a);
+          return (
           <div className="admin-account" key={a.id}>
             {editing === a.id ? (
               <AccountForm clientId={clientId} account={a} onDone={() => setEditing(null)} />
@@ -340,10 +384,19 @@ function AccountsPanel({ clientId }: { clientId: string }) {
                   <div>
                     <strong>{a.name}</strong>
                     <span className="muted tnum">A/C {a.number} · {a.type} · {a.currency}</span>
+                    <span className="muted tnum wrap-any">IBAN {accountIban(a)}</span>
                   </div>
-                  <span className={`badge ${a.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>{a.status}</span>
+                  <div className="inline-badges">
+                    {a.frozen && <span className="status-badge st-frozen">Frozen</span>}
+                    <span className={`badge ${a.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>{a.status}</span>
+                  </div>
                 </div>
                 <div className="admin-account-bal"><Balance amount={a.balance} currency={a.currency} /></div>
+                <div className="mini-figs">
+                  <div><span>Available</span><strong><Money amount={summary.available} currency={a.currency} /></strong></div>
+                  <div><span>Held</span><span><Money amount={summary.held} currency={a.currency} /></span></div>
+                  <div><span>Pending</span><span><Money amount={summary.pending} currency={a.currency} /></span></div>
+                </div>
                 {posting === a.id && (
                   <TransactionForm account={a} onDone={() => setPosting(null)} />
                 )}
@@ -365,7 +418,8 @@ function AccountsPanel({ clientId }: { clientId: string }) {
               </>
             )}
           </div>
-        ))}
+          );
+        })}
         {editing === 'new' && (
           <div className="admin-account">
             <AccountForm clientId={clientId} onDone={() => setEditing(null)} />

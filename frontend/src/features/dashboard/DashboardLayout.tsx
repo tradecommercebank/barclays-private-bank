@@ -6,11 +6,13 @@ import { logout, useCurrentUser } from '../../lib/auth';
 import { clientById } from '../../lib/bankStore';
 
 const NAV: [string, IconName, string, string][] = [
-  ['/dashboard', 'home', 'Account Summary', 'Summary'],
-  ['/dashboard/transfer', 'transfer', 'Fund Transfer', 'Transfer'],
-  ['/dashboard/transactions', 'history', 'Transaction History', 'History'],
-  ['/dashboard/profile', 'user', 'My Profile', 'Profile'],
-  ['/dashboard/contact', 'phone', 'Contact Bank', 'Contact'],
+  ['/dashboard', 'home', 'Overview', 'Overview'],
+  ['/dashboard/accounts', 'wallet', 'Accounts', 'Accounts'],
+  ['/dashboard/payments', 'transfer', 'Payments', 'Payments'],
+  ['/dashboard/payees', 'users', 'Payees', 'Payees'],
+  ['/dashboard/cards', 'card', 'Cards', 'Cards'],
+  ['/dashboard/documents', 'document', 'Documents', 'Documents'],
+  ['/dashboard/profile', 'user', 'Profile & security', 'Profile'],
 ];
 
 function readableYear(iso: string): string {
@@ -74,7 +76,7 @@ export function DashboardLayout() {
               </span>
             </div>
           )}
-          <div className="sidebar-group-title">Main Menu</div>
+          <div className="sidebar-group-title">Banking</div>
           {NAV.map(([to, icon, label, short]) => (
             <NavLink key={to} to={to} end={to === '/dashboard'} className="nav-item">
               <Icon name={icon} size={18} />

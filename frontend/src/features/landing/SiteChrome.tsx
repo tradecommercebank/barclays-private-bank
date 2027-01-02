@@ -95,7 +95,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           <div className="site-legal">
             {LEGAL.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
-          <p className="site-copy">Copyright © {new Date().getFullYear()} Barclays Bank Plc</p>
+          <p className="site-copy">Copyright © {new Date().getFullYear()} Barclays Bank Plc · Barclays Bank (Suisse) SA, Beethovenstrasse 19, 8002 Zürich, Switzerland · https://{BRAND.website}</p>
         </div>
       </footer>
 

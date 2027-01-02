@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { getUsers, useBank } from './bankStore';
+import { ensureSession, getUsers, useBank } from './bankStore';
 
 /* ============================================================
    Frontend-only session handling.
@@ -44,6 +44,7 @@ export function login(accountNumber: string, password: string) {
   const wanted = normalise(accountNumber);
   const user = getUsers().find((u) => normalise(u.loginId) === wanted && u.password === password);
   if (!user) return null;
+  ensureSession(user.id);
   setSession(user.id);
   return user;
 }

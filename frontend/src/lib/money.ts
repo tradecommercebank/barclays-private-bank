@@ -14,24 +14,24 @@ export function minorUnits(currency: string): number {
 }
 
 /**
- * Formats a decimal-string amount for a currency using the currency's symbol and exact
- * minor-unit precision.
+ * Formats a decimal-string amount with its ISO currency code (CHF 110,659.50),
+ * using the currency's exact minor-unit precision. Never a bare number.
  */
 export function formatMoney(amount: string, currency: string): string {
   const digits = minorUnits(currency);
   const value = Number(amount);
   const safe = Number.isFinite(value) ? value : 0;
+  const abs = Math.abs(safe);
+  let number: string;
   try {
-    return new Intl.NumberFormat('en', {
-      style: 'currency',
-      currency,
+    number = new Intl.NumberFormat('en', {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
-    }).format(safe);
+    }).format(abs);
   } catch {
-    // Fallback if the runtime lacks the currency: fixed precision + code.
-    return `${safe.toFixed(digits)} ${currency}`;
+    number = abs.toFixed(digits);
   }
+  return `${safe < 0 ? '\u2212 ' : ''}${currency} ${number}`;
 }
 
 /** Sign-aware class for positive/negative balance movements. */

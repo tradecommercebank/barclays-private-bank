@@ -2,14 +2,18 @@ import { useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './app.css';
 import { homeForRole, useCurrentUser } from './lib/auth';
+import { processDue } from './lib/bankStore';
 import Landing from './features/landing/Landing';
 import LogIn from './features/landing/LogIn';
 import { LoginPage } from './features/auth/LoginPage';
 import { DashboardLayout } from './features/dashboard/DashboardLayout';
 import { DashboardHome } from './features/dashboard/DashboardHome';
+import { AccountsPage } from './features/dashboard/AccountsPage';
 import { AccountHistory } from './features/dashboard/AccountHistory';
-import { TransferPage } from './features/dashboard/TransferPage';
-import { TransactionsPage } from './features/dashboard/TransactionsPage';
+import { PaymentsPage } from './features/dashboard/PaymentsPage';
+import { PayeesPage } from './features/dashboard/PayeesPage';
+import { CardsPage } from './features/dashboard/CardsPage';
+import { DocumentsPage } from './features/dashboard/DocumentsPage';
 import { ProfilePage } from './features/dashboard/ProfilePage';
 import { DashboardContactPage } from './features/contact/ContactPage';
 import { PublicContactPage } from './features/contact/PublicContactPage';
@@ -24,12 +28,15 @@ const TITLES: [RegExp, string][] = [
   [/^\/support-and-information\/log-in$|^\/log-in$/, 'Log in · Barclays Private Bank'],
   [/^\/login$/, 'Private Bank online · Sign in'],
   [/^\/contact$/, 'Contact us · Barclays Private Bank'],
-  [/^\/dashboard$/, 'Account summary · Private Bank online'],
-  [/^\/dashboard\/transfer$/, 'Fund transfer · Private Bank online'],
-  [/^\/dashboard\/transactions$/, 'Transaction history · Private Bank online'],
-  [/^\/dashboard\/profile$/, 'My profile · Private Bank online'],
+  [/^\/dashboard$/, 'Overview · Private Bank online'],
+  [/^\/dashboard\/accounts$/, 'Accounts · Private Bank online'],
+  [/^\/dashboard\/accounts\/.+/, 'Account history · Private Bank online'],
+  [/^\/dashboard\/payments$/, 'Payments · Private Bank online'],
+  [/^\/dashboard\/payees$/, 'Payees · Private Bank online'],
+  [/^\/dashboard\/cards$/, 'Cards · Private Bank online'],
+  [/^\/dashboard\/documents$/, 'Documents · Private Bank online'],
+  [/^\/dashboard\/profile$/, 'Profile and security · Private Bank online'],
   [/^\/dashboard\/contact$/, 'Contact the bank · Private Bank online'],
-  [/^\/dashboard\/accounts\//, 'Account statement · Private Bank online'],
   [/^\/admin$/, 'Overview · Private Bank administration'],
   [/^\/admin\/clients$/, 'Clients · Private Bank administration'],
   [/^\/admin\/clients\/new$/, 'New client · Private Bank administration'],
@@ -58,6 +65,13 @@ function RequireRole({ role, children }: { role: 'CLIENT' | 'ADMIN'; children: R
 }
 
 export function App() {
+  // Scheduled payments, standing orders, cut-off posting and settlement all run on time.
+  useEffect(() => {
+    processDue();
+    const id = window.setInterval(() => processDue(), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollManager />
@@ -82,11 +96,16 @@ export function App() {
           )}
         >
           <Route index element={<DashboardHome />} />
-          <Route path="transfer" element={<TransferPage />} />
-          <Route path="transactions" element={<TransactionsPage />} />
+          <Route path="accounts" element={<AccountsPage />} />
+          <Route path="accounts/:accountId" element={<AccountHistory />} />
+          <Route path="payments" element={<PaymentsPage />} />
+          <Route path="payees" element={<PayeesPage />} />
+          <Route path="cards" element={<CardsPage />} />
+          <Route path="documents" element={<DocumentsPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="contact" element={<DashboardContactPage />} />
-          <Route path="accounts/:accountId" element={<AccountHistory />} />
+          <Route path="transfer" element={<Navigate to="/dashboard/payments" replace />} />
+          <Route path="transactions" element={<Navigate to="/dashboard/accounts" replace />} />
         </Route>
 
         <Route
