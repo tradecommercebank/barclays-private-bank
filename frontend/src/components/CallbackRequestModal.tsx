@@ -64,7 +64,7 @@ export function CallbackForm({ onClose }: { onClose?: () => void }) {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="+41 44 555 01 82"
+          placeholder="Your preferred number"
         />
         {errors.phone && <span className="cb-error" role="alert">{errors.phone}</span>}
       </label>

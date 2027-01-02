@@ -29,7 +29,7 @@ export function AdminOverview() {
       <PageHeader
         crumb="Administration / Overview"
         title="Overview"
-        subtitle="The client records, accounts and requests held in this browser, at a glance."
+        subtitle="The bank’s clients, accounts and requests at a glance."
         actions={<Button onClick={() => navigate('/admin/clients/new')}>+ New client</Button>}
       />
 

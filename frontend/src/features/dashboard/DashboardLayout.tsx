@@ -88,7 +88,7 @@ export function DashboardLayout() {
                 ? `Your relationship manager is ${client.relationshipManager}.`
                 : 'Your relationship team is here to help.'}
             </span>
-            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            <span className="sidebar-foot-email">{BRAND.email}</span>
             <Link to="/dashboard/contact">Request a callback</Link>
           </div>
         </nav>

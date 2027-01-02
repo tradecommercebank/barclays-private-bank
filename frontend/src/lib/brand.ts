@@ -2,7 +2,8 @@
 export const BRAND = {
   name: 'Barclays Private Bank',
   short: 'Barclays',
-  email: 'clientcare@privatebankbarclays.com',
+  email: 'clientcare@privatebankbarclays.ch',
+  website: 'privatebankbarclays.ch',
   demoNotice: '',
-  disclaimer: 'Not a real bank',
+  disclaimer: 'Barclays Bank (Suisse) SA, Zürich',
 };

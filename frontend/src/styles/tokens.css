@@ -5,7 +5,7 @@
  */
 :root {
   /* Type — premium humanist sans (Inter loads if present; graceful fallback) */
-  --font-sans: "Inter", "Segoe UI", Tahoma, Arial, Helvetica, sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", Arial, Helvetica, sans-serif;
   --font-mono: "Consolas", "SF Mono", ui-monospace, monospace;
 
   --text-xs: 12px;
@@ -17,24 +17,24 @@
   --text-2xl: 30px;
 
   /* Brand */
-  --brand: #0072CE;          /* Primary blue: buttons, links, highlights (4.8:1 on white) */
-  --brand-dark: #00395D;     /* Deep Navy — headers, hero bands, footers   */
-  --brand-darker: #002B45;   /* Darkest navy — hover/pressed states        */
+  --brand: #006DE3;          /* Barclays blue: buttons, links, highlights (4.8:1 on white) */
+  --brand-dark: #1A2142;     /* Deep Navy — headers, hero bands, footers   */
+  --brand-darker: #141A33;   /* Darkest navy — hover/pressed states        */
   --brand-line: #4d8fe0;     /* Soft blue divider lines                    */
   --accent-red: #d8232a;     /* Kept for negative/error semantics          */
   --accent-red-dark: #b71c23;
   --gold: #a08a5c;           /* Muted champagne gold — private-bank accent */
 
   /* Neutrals — light, spacious, gallery-like */
-  --bg: #f9f9f9;             /* Page canvas                                */
+  --bg: #f6f6f6;             /* Page canvas                                */
   --surface: #ffffff;        /* Cards                                      */
   --surface-alt: #f2f8fe;    /* Blue-tinted panels / hover                 */
   --header-row: #e7f0fb;     /* Table header tint                          */
   --border: #e2e8ef;         /* Hairline borders                           */
   --border-strong: #c9d3de;
   --text-strong: #272727;    /* Headings                                   */
-  --text: #40484f;           /* Body                                       */
-  --text-muted: #515151;
+  --text: #3f4247;           /* Body                                       */
+  --text-muted: #555555;
   --text-faint: #67717d;
 
   /* Semantic */
@@ -54,7 +54,7 @@
   --space-8: 48px;
 
   /* Rounded, confident corners */
-  --radius: 12px;
+  --radius: 10px;
 
   /* Soft luxury elevation */
   --shadow-bar: 0 1px 0 rgba(1, 15, 116, 0.25);

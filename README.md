@@ -58,6 +58,7 @@ the real site but deliberately go nowhere. All working links stay inside the app
 - `pb.bank.v1` in localStorage holds clients, accounts, transactions, users and call-back
   requests. Clearing site data resets it to the seeded David S. Cook records.
 - `pb.session.v1` holds the signed-in session.
+- `pb.cookie-consent` remembers the public cookie notice choice.
 - No environment variables are needed for the site. It is a static single-page app and can be
   hosted on any static host (for example Vercel, with root directory `frontend`).
 

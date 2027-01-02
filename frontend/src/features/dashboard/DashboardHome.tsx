@@ -175,13 +175,13 @@ export function DashboardHome() {
             <dt>Relationship manager</dt><dd>{client.relationshipManager || 'Client Services'}</dd>
             <dt>Service</dt><dd>{client.segment}</dd>
             <dt>Client since</dt><dd>{readableDate(client.clientSince)}</dd>
+            <dt>Email</dt><dd className="wrap-any">{BRAND.email}</dd>
           </dl>
           <p className="muted" style={{ margin: 'var(--space-4) 0 0' }}>
             Client Services is here Monday to Friday, 09:00 to 18:00 CET.
           </p>
           <div className="row" style={{ marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
             <Link className="btn btn-primary btn-sm" to="/dashboard/contact">Request a callback</Link>
-            <a className="btn btn-secondary btn-sm" href={`mailto:${BRAND.email}`}>Email Client Services</a>
           </div>
         </Panel>
 

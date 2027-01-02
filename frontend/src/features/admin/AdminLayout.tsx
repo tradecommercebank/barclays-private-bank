@@ -64,7 +64,7 @@ export function AdminLayout() {
           ))}
           <div className="sidebar-foot">
             <strong>Administration</strong>
-            <span>Changes to client records, accounts and requests are saved in this browser as you go.</span>
+            <span>Records, accounts and requests update in real time.</span>
           </div>
         </nav>
 
@@ -76,7 +76,7 @@ export function AdminLayout() {
       <footer className="footer">
         <div className="footer-inner">
           <span>© {new Date().getFullYear()} {BRAND.name} · {BRAND.disclaimer}</span>
-          <span>Changes are saved to this browser as you go.</span>
+          <span>Client records update in real time.</span>
         </div>
       </footer>
     </div>

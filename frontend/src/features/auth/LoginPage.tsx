@@ -92,15 +92,20 @@ export function LoginPage() {
           </Panel>
 
           <div className="demo-access">
-            <p className="demo-access-title">Demo access</p>
+            <p className="demo-access-title">Sign-in details</p>
             <div className="demo-row">
               <div className="demo-who">
                 <strong>Client</strong>
                 <span>David S. Cook</span>
                 <span className="tnum">{DEMO_CLIENT_LOGIN.loginId} · {DEMO_CLIENT_LOGIN.password}</span>
               </div>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => fillDemo(DEMO_CLIENT_LOGIN)}>
-                Use client
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                aria-label="Fill client sign-in details"
+                onClick={() => fillDemo(DEMO_CLIENT_LOGIN)}
+              >
+                Fill client
               </button>
             </div>
             <div className="demo-row">
@@ -109,8 +114,13 @@ export function LoginPage() {
                 <span>Client records and accounts</span>
                 <span className="tnum">{DEMO_ADMIN_LOGIN.loginId} · {DEMO_ADMIN_LOGIN.password}</span>
               </div>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => fillDemo(DEMO_ADMIN_LOGIN)}>
-                Use admin
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                aria-label="Fill administrator sign-in details"
+                onClick={() => fillDemo(DEMO_ADMIN_LOGIN)}
+              >
+                Fill admin
               </button>
             </div>
           </div>
