@@ -1,101 +1,124 @@
-﻿import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button, Input, Notice, Panel } from '../../components/ui';
-import { authApi } from '../../lib/services';
+import { homeForRole, login, useCurrentUser } from '../../lib/auth';
+import { DEMO_ADMIN_LOGIN, DEMO_CLIENT_LOGIN } from '../../lib/bankStore';
 import { BRAND } from '../../lib/brand';
 
-interface FormValues {
-  email: string;
-  password: string;
-}
-
 /**
- * Internet-banking sign-in (Requirement 13). On success tokens are stored and the user
- * transitions to the dashboard; on failure a single generic error is shown (Requirement 13.2).
+ * Private Bank online sign-in. Clients sign in with the account number and
+ * password generated for them; the administrator's login opens the client records.
  */
-export function LoginPage({ onAuthed, mode: routeMode = 'login' }: { onAuthed: () => void; mode?: 'login' | 'register' }) {
+export function LoginPage() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { register, handleSubmit, formState } = useForm<FormValues>();
-  const [error, setError] = useState<string | null>(null);
-  const mode = (location.state as { mode?: 'login' | 'register' } | null)?.mode ?? routeMode;
+  const user = useCurrentUser();
 
-  async function onSubmit(values: FormValues) {
+  const [accountNumber, setAccountNumber] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (user) navigate(homeForRole(user.role), { replace: true });
+  }, [user, navigate]);
+
+  function fillDemo(credentials: { loginId: string; password: string }) {
+    setAccountNumber(credentials.loginId);
+    setPassword(credentials.password);
     setError(null);
-    try {
-      if (mode === 'register') {
-        await authApi.register(values.email, values.password);
-      }
-      await authApi.login(values.email, values.password);
-      onAuthed();
-      navigate('/dashboard', { replace: true });
-    } catch {
-      setError(
-        mode === 'login'
-          ? 'We could not sign you in. Please check your details and try again.'
-          : 'Registration failed. Use a valid email and a password of at least 12 characters with a letter and a digit.',
-      );
+  }
+
+  function onSubmit(ev: FormEvent) {
+    ev.preventDefault();
+    setError(null);
+    if (!accountNumber.trim() || !password) {
+      setError('Enter your account number and password.');
+      return;
     }
+    setBusy(true);
+    const signedIn = login(accountNumber, password);
+    if (!signedIn) {
+      setError('We could not sign you in. Check your account number and password and try again.');
+      setBusy(false);
+      return;
+    }
+    navigate(homeForRole(signedIn.role), { replace: true });
   }
 
   return (
     <div className="login-wrap">
-      <div className="login-main">
+      <main className="login-main">
         <div className="login-card">
-          <Link to="/" className="login-logo">
-            <img src="/logo-dark.svg" alt={`${BRAND.name} home`} />
+          <Link to="/" className="login-logo" aria-label={`${BRAND.name} home`}>
+            <img src="/logo-dark.svg" alt={BRAND.name} />
           </Link>
-          <Panel title={mode === 'login' ? 'Private Bank online' : 'Enquire about an account'}>
-            <form className="stack" onSubmit={handleSubmit(onSubmit)} style={{ gap: 'var(--space-4)' }}>
+          <Panel title="Private Bank online">
+            <form className="stack" onSubmit={onSubmit} style={{ gap: 'var(--space-4)' }} noValidate>
               <p className="login-hero">
-                {mode === 'login'
-                  ? 'Secure access to your accounts, balances and fund transfers.'
-                  : 'Open your account in minutes. Use an email address you check regularly and a strong password.'}
+                Secure access to your accounts, balances and fund transfers.
               </p>
 
               <Input
-                id="email"
-                label="Username"
-                type="email"
-                autoComplete="email"
-                placeholder="name@example.com"
-                {...register('email', { required: true })}
+                id="account"
+                label="Account number"
+                type="text"
+                autoComplete="username"
+                placeholder="40 1182 7742"
+                value={accountNumber}
+                onChange={(ev) => setAccountNumber(ev.target.value)}
               />
               <Input
                 id="password"
                 label="Password"
                 type="password"
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                placeholder={mode === 'login' ? 'Enter your password' : '12+ characters, letters and digits'}
-                {...register('password', { required: true })}
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(ev) => setPassword(ev.target.value)}
               />
 
               {error && <Notice kind="error">{error}</Notice>}
 
-              <Button type="submit" loading={formState.isSubmitting} style={{ width: '100%' }}>
-                {mode === 'login' ? 'Sign In' : 'Create Account'}
+              <Button type="submit" loading={busy} style={{ width: '100%' }}>
+                Sign in
               </Button>
 
-              <div className="row login-switch">
-                <span className="muted">
-                  {mode === 'login' ? '' : 'Already have an account?'}
-                </span>
-                <Link
-                  className="btn btn-secondary btn-sm"
-                  to={mode === 'login' ? '/register' : '/login'}
-                  onClick={() => setError(null)}
-                >
-                  {mode === 'login' ? 'Enquire about an account' : 'Back to Sign In'}
-                </Link>
-              </div>
+              <p className="muted login-help">
+                Your account number and password are issued by your private banker.
+                Lost them? <Link to="/contact">Contact us</Link>.
+              </p>
             </form>
           </Panel>
+
+          <div className="demo-access">
+            <p className="demo-access-title">Demo access</p>
+            <div className="demo-row">
+              <div className="demo-who">
+                <strong>Client</strong>
+                <span>David S. Cook</span>
+                <span className="tnum">{DEMO_CLIENT_LOGIN.loginId} · {DEMO_CLIENT_LOGIN.password}</span>
+              </div>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => fillDemo(DEMO_CLIENT_LOGIN)}>
+                Use client
+              </button>
+            </div>
+            <div className="demo-row">
+              <div className="demo-who">
+                <strong>Administrator</strong>
+                <span>Client records and accounts</span>
+                <span className="tnum">{DEMO_ADMIN_LOGIN.loginId} · {DEMO_ADMIN_LOGIN.password}</span>
+              </div>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => fillDemo(DEMO_ADMIN_LOGIN)}>
+                Use admin
+              </button>
+            </div>
+          </div>
+
           <p className="muted login-note">
             Never share your password. <Link to="/">Back to home</Link> · <Link to="/contact">Contact</Link>
           </p>
         </div>
-      </div>
+      </main>
 
       <footer className="footer">
         <div className="footer-inner">

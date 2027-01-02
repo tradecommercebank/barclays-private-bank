@@ -2,10 +2,12 @@
    Barclays Private Bank — log in chooser
    Copy verbatim from privatebank.barclays.com/support-and-information/log-in
    ============================================================ */
+import { Link } from 'react-router-dom';
+import { DeadLink } from '../../components/DeadLink';
 import { SiteChrome } from './SiteChrome';
 import './landing.css';
 
-type Card = { title: string; body?: string; links: { label: string; href: string }[] };
+type Card = { title: string; body?: string; links: { label: string; to?: string }[] };
 
 const PBWM: Card[] = [
   {
@@ -15,8 +17,8 @@ const PBWM: Card[] = [
       'information held by Barclays UK, all in one place. This service is for clients with holdings ' +
       'in UK, Isle of Man and Jersey.',
     links: [
-      { label: 'Log in with membership', href: 'https://bank.barclays.co.uk/olb/authlogin/loginAppContainer.do?mbrtyp=pbc#/identification' },
-      { label: 'Log in with username', href: 'https://uksecure.barclayswealth.com/' },
+      { label: 'Log in with membership' },
+      { label: 'Log in with username' },
     ],
   },
   {
@@ -24,12 +26,12 @@ const PBWM: Card[] = [
     body:
       'View all of your wealth in one, convenient place – for those in Singapore, Monaco, ' +
       'Switzerland and Europe.',
-    links: [{ label: 'Private Bank online', href: '/login' }],
+    links: [{ label: 'Private Bank online', to: '/login' }],
   },
   {
     title: 'Private Clients in India',
     body: 'Private Clients in India can access and manage their accounts on dedicated platforms.',
-    links: [{ label: 'Access your bank accounts', href: 'https://www.netbanking.barclays.in/B002/login.jsp' }],
+    links: [{ label: 'Access your bank accounts' }],
   },
   {
     title: 'Barclays Wealth Management clients',
@@ -37,14 +39,14 @@ const PBWM: Card[] = [
       'See your total wealth with us, including your banking and investment accounts – as well as ' +
       'the online banking service for your business.',
     links: [
-      { label: 'Log in with membership', href: 'https://bank.barclays.co.uk/olb/authlogin/loginAppContainer.do?mbrtyp=pbc' },
-      { label: 'Log in with username', href: 'https://uksecure.barclayswealth.com/' },
+      { label: 'Log in with membership' },
+      { label: 'Log in with username' },
     ],
   },
   {
     title: 'iPortal / Barclays.Net',
     body: 'Access the Barclays.Net transactional banking platform.',
-    links: [{ label: 'iPortal', href: 'https://iportal.barclays.com/olb/auth/login' }],
+    links: [{ label: 'iPortal' }],
   },
   {
     title: 'Direct Investments',
@@ -52,7 +54,7 @@ const PBWM: Card[] = [
       'Clients signed up to our Direct Investments platform can access potential transactions in ' +
       'illiquid investments and request introductions to Barclays Investment Bank and third-party ' +
       'providers for further information.',
-    links: [{ label: 'Direct Investments', href: 'https://directinvestments.barclays.com/' }],
+    links: [{ label: 'Direct Investments' }],
   },
 ];
 
@@ -62,14 +64,14 @@ const IB: Card[] = [
     body:
       'Day to day banking – see all your accounts in one place, transfer money, pay bills, set up ' +
       'direct debits and more.',
-    links: [{ label: 'Online banking log in', href: 'https://bank.barclays.co.uk/olb/authlogin/loginAppContainer.do?mbrtyp=wintc' }],
+    links: [{ label: 'Online banking log in' }],
   },
   {
     title: 'International Banking online investment service',
     body:
       'Investment management – view and track your investment portfolio, move funds to your ' +
       'nominated accounts and more.',
-    links: [{ label: 'Online investment service log in', href: 'https://www.wealthdirect.barclays/' }],
+    links: [{ label: 'Online investment service log in' }],
   },
 ];
 
@@ -83,10 +85,9 @@ function Group({ heading, cards }: { heading: string; cards: Card[] }) {
             <h3>{c.title}</h3>
             {c.body && <p>{c.body}</p>}
             <div className="pbl-links">
-              {c.links.map((l) => (
-                <a key={l.label} href={l.href} rel="noopener noreferrer">
-                  {l.label}
-                </a>
+              {c.links.map((l) => (l.to
+                ? <Link key={l.label} to={l.to}>{l.label}</Link>
+                : <DeadLink key={l.label}>{l.label}</DeadLink>
               ))}
             </div>
           </div>

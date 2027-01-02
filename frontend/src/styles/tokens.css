@@ -17,7 +17,7 @@
   --text-2xl: 30px;
 
   /* Brand */
-  --brand: #00AEEF;          /* Primary blue: buttons, links, highlights */
+  --brand: #0072CE;          /* Primary blue: buttons, links, highlights (4.8:1 on white) */
   --brand-dark: #00395D;     /* Deep Navy — headers, hero bands, footers   */
   --brand-darker: #002B45;   /* Darkest navy — hover/pressed states        */
   --brand-line: #4d8fe0;     /* Soft blue divider lines                    */
@@ -35,7 +35,7 @@
   --text-strong: #272727;    /* Headings                                   */
   --text: #40484f;           /* Body                                       */
   --text-muted: #515151;
-  --text-faint: #8a94a0;
+  --text-faint: #67717d;
 
   /* Semantic */
   --positive: #07747e;       /* Teal — secondary positive         */

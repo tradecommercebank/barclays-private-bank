@@ -1,23 +1,16 @@
 import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
 import { Balance, Button, Notice, Panel } from '../../components/ui';
-import { Account, transferApi } from '../../lib/services';
-import { errorCodeOf } from '../../lib/api';
+import { transfer, type BankAccount } from '../../lib/bankStore';
 import { accountLabel } from '../../lib/accounts';
 
 type Status =
   | { kind: 'idle' }
   | { kind: 'submitting' }
-  | { kind: 'success'; transactionId: string }
+  | { kind: 'success'; reference: string }
   | { kind: 'error'; message: string };
 
-/**
- * Fund transfer (Requirements 14.2–14.7): generates an idempotency key per submission,
- * disables submit while in flight, re-enables on completion, and surfaces insufficient-funds
- * and timeout messages without changing displayed balances.
- */
-export function TransferForm({ accounts }: { accounts: Account[] }) {
-  const queryClient = useQueryClient();
+/** Transfers money between two of the client's own accounts in the same currency. */
+export function TransferForm({ accounts }: { accounts: BankAccount[] }) {
   const active = accounts.filter((a) => a.status === 'ACTIVE');
   const [sourceId, setSourceId] = useState('');
   const [destinationId, setDestinationId] = useState('');
@@ -25,42 +18,42 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
   const source = active.find((a) => a.id === sourceId);
+  const destinations = active.filter((a) => a.id !== sourceId);
 
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!source || !destinationId || !amount) return;
-    setStatus({ kind: 'submitting' });
-    try {
-      const result = await transferApi.transfer(sourceId, destinationId, amount, source.currency);
-      await queryClient.invalidateQueries({ queryKey: ['accounts'] });
-      queryClient.removeQueries({ queryKey: ['statement'] });
-      setStatus({ kind: 'success', transactionId: result.transactionId });
-      setAmount('');
-    } catch (err) {
-      const code = errorCodeOf(err);
-      let message = 'The transfer could not be completed. Please try again.';
-      if (code === 'INSUFFICIENT_FUNDS') {
-        message = 'Insufficient funds. The available balance is not enough for this amount.';
-      } else if (code === 'CLIENT_TIMEOUT') {
-        message = 'The request timed out. Your balance is unchanged; please try again.';
-      } else if (code === 'RETRYABLE_CONFLICT') {
-        message = 'The account is currently busy. Your balance is unchanged; please retry.';
-      } else if (code === 'VALIDATION_ERROR') {
-        message = 'Please check the amount and selected accounts.';
-      }
-      setStatus({ kind: 'error', message });
+    if (status.kind === 'submitting') return;
+    if (!sourceId || !destinationId) {
+      setStatus({ kind: 'error', message: 'Choose the account to take money from and the account to pay into.' });
+      return;
     }
+    setStatus({ kind: 'submitting' });
+    const result = transfer(sourceId, destinationId, amount);
+    if (!result.ok) {
+      setStatus({ kind: 'error', message: result.message });
+      return;
+    }
+    setStatus({ kind: 'success', reference: result.reference });
+    setAmount('');
   }
 
   const submitting = status.kind === 'submitting';
 
   return (
-    <Panel title="Fund Transfer">
-      <form className="stack" onSubmit={submit} style={{ gap: 'var(--space-4)' }}>
+    <Panel title="Fund transfer">
+      <form className="stack" onSubmit={submit} style={{ gap: 'var(--space-4)' }} noValidate>
         <div className="field">
-          <label htmlFor="src">Debit Account (From)</label>
-          <select id="src" className="select" value={sourceId}
-            onChange={(e) => setSourceId(e.target.value)} required>
+          <label htmlFor="src">From account</label>
+          <select
+            id="src"
+            className="select"
+            value={sourceId}
+            onChange={(e) => {
+              setSourceId(e.target.value);
+              if (e.target.value === destinationId) setDestinationId('');
+              setStatus({ kind: 'idle' });
+            }}
+          >
             <option value="" disabled>Select source account</option>
             {active.map((a) => (
               <option key={a.id} value={a.id}>{accountLabel(a)}</option>
@@ -69,11 +62,15 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
         </div>
 
         <div className="field">
-          <label htmlFor="dst">Credit Account (To)</label>
-          <select id="dst" className="select" value={destinationId}
-            onChange={(e) => setDestinationId(e.target.value)} required>
+          <label htmlFor="dst">To account</label>
+          <select
+            id="dst"
+            className="select"
+            value={destinationId}
+            onChange={(e) => { setDestinationId(e.target.value); setStatus({ kind: 'idle' }); }}
+          >
             <option value="" disabled>Select destination account</option>
-            {accounts.filter((a) => a.id !== sourceId).map((a) => (
+            {destinations.map((a) => (
               <option key={a.id} value={a.id}>{accountLabel(a)}</option>
             ))}
           </select>
@@ -81,24 +78,38 @@ export function TransferForm({ accounts }: { accounts: Account[] }) {
 
         <div className="field">
           <label htmlFor="amount">Amount{source ? ` (${source.currency})` : ''}</label>
-          <input id="amount" className="input" inputMode="decimal" placeholder="0.00"
-            value={amount} onChange={(e) => setAmount(e.target.value)} required />
+          <input
+            id="amount"
+            className="input tnum"
+            inputMode="decimal"
+            placeholder="0.00"
+            value={amount}
+            onChange={(e) => { setAmount(e.target.value); setStatus({ kind: 'idle' }); }}
+          />
         </div>
 
         {source && (
           <div className="transfer-summary">
-            <div className="line"><span className="muted">Available balance</span>
-              <span className="tnum"><Balance amount={source.availableBalance.amount} currency={source.currency} /></span></div>
+            <div className="line">
+              <span className="muted">Available balance</span>
+              <span className="tnum"><Balance amount={source.balance} currency={source.currency} /></span>
+            </div>
+            {Number(source.overdraftLimit) > 0 && (
+              <div className="line">
+                <span className="muted">Arranged overdraft</span>
+                <span className="tnum"><Balance amount={source.overdraftLimit} currency={source.currency} /></span>
+              </div>
+            )}
           </div>
         )}
 
-        <Button type="submit" loading={submitting} disabled={submitting} style={{ width: '100%' }}>
-          {submitting ? 'Processing…' : 'Confirm Transfer'}
+        <Button type="submit" loading={submitting} disabled={submitting || active.length < 2} style={{ width: '100%' }}>
+          {submitting ? 'Moving money…' : 'Confirm transfer'}
         </Button>
 
         {status.kind === 'success' && (
           <Notice kind="success">
-            Transfer successful. Reference <strong className="tnum">{status.transactionId.slice(0, 8).toUpperCase()}</strong>.
+            Transfer complete. Reference <strong className="tnum">{status.reference}</strong>. Both balances are updated.
           </Notice>
         )}
         {status.kind === 'error' && <Notice kind="error">{status.message}</Notice>}

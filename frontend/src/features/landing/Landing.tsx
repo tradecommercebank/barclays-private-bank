@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { DeadLink } from '../../components/DeadLink';
 
 export default function Landing() {
   return (
@@ -8,21 +9,21 @@ export default function Landing() {
       <div className="pb-top">
         <div className="pb-wrap">
           <span>Beethovenstrasse 19, 8002 Zürich, Switzerland</span>
-          <a href="#contact">Contact</a>
+          <Link to="/contact">Contact</Link>
         </div>
       </div>
 
       {/* ---- header ---- */}
       <header className="pb-head">
         <div className="pb-wrap">
-          <a className="pb-logo" href="/"><img src="/logo.svg" alt="Barclays" /></a>
+          <Link className="pb-logo" to="/"><img src="/logo.svg" alt="Barclays" /></Link>
           <nav className="pb-nav">
             <a href="#services">Services</a>
             <a href="#experts">Our experts</a>
             <a href="#digital">Digital banking</a>
             <a href="#important">Important information</a>
           </nav>
-          <a className="pb-login" href="/support-and-information/log-in">Internet Banking Login</a>
+          <Link className="pb-login" to="/support-and-information/log-in">Internet Banking Login</Link>
         </div>
       </header>
 
@@ -30,7 +31,7 @@ export default function Landing() {
       <section className="pb-hero">
         <div className="pb-hero-copy">
           <h1>Private Bank<br /><span>and Wealth Management</span></h1>
-          <a className="pb-btn" href="#contact">Contact us</a>
+          <Link className="pb-btn" to="/contact">Contact us</Link>
         </div>
       </section>
 
@@ -45,7 +46,7 @@ export default function Landing() {
           </p>
 
           <div className="pb-tiles">
-            <Link className="pb-tile" to="/#services">
+            <DeadLink className="pb-tile">
               <img src="/img/pb-tile-1.jpg" alt="" />
               <h3>Private Bank</h3>
               <p>Serving some of the world’s most influential individuals and their families, alongside
@@ -55,9 +56,9 @@ export default function Landing() {
                     equivalent) in the UK, or</li>
                 <li>Have at least £5 million (or local currency equivalent) to invest in other jurisdictions.</li>
               </ul>
-            </Link>
+            </DeadLink>
 
-            <Link className="pb-tile" to="/#services">
+            <DeadLink className="pb-tile">
               <img src="/img/pb-tile-2.jpg" alt="" />
               <h3>International Banking</h3>
               <p>For international clients, expats or those moving to the UK, our International Banking
@@ -66,15 +67,15 @@ export default function Landing() {
                 <li>Live internationally or are a foreign national in the UK</li>
                 <li>Have £100,000 (or local currency equivalent) in savings and/or investments.</li>
               </ul>
-            </Link>
+            </DeadLink>
 
-            <a className="pb-tile" href="https://www.barclays.co.uk/premier-banking/premier-wealth-management/">
+            <DeadLink className="pb-tile">
               <img src="/img/pb-tile-3.jpg" alt="" />
               <h3>Premier Wealth Management</h3>
               <p>Financial planning, advice and investing services to support your financial goals.
                  Whether you're thinking about retirement, supporting your family, or ensuring your money
                  works as hard as possible, we're here to help you make confident decisions.</p>
-            </a>
+            </DeadLink>
           </div>
         </div>
       </section>
@@ -86,7 +87,7 @@ export default function Landing() {
             <h2>Discuss your financial needs with our experts</h2>
             <p className="pb-lead">Speak to one of our teams to find out how we can help you achieve your goals.</p>
             <p className="pb-risk"><strong>Investments can fall as well as rise in value. Your capital may be at risk.</strong></p>
-            <a className="pb-btn" href="#contact">Contact us</a>
+            <Link className="pb-btn" to="/contact">Contact us</Link>
           </div>
           <img className="pb-side" src="/img/pb-contact.jpg" alt="" />
         </div>
@@ -102,8 +103,8 @@ export default function Landing() {
               simple-to-use online services and mobile app.
             </p>
             <p className="pb-links">
-              <Link to="/#digital">Digital services</Link>
-              <Link to="/#digital">The Barclays app</Link>
+              <DeadLink>Digital services</DeadLink>
+              <DeadLink>The Barclays app</DeadLink>
             </p>
           </div>
           <img className="pb-side" src="/img/pb-digital.png" alt="" />
@@ -121,7 +122,7 @@ export default function Landing() {
       </section>
 
       {/* ---- footer ---- */}
-      <footer className="pb-foot" id="contact">
+      <footer className="pb-foot">
         <div className="pb-wrap">
           <img className="pb-foot-logo" src="/logo.svg" alt="Barclays" />
           <p className="pb-entity">
@@ -135,11 +136,10 @@ export default function Landing() {
           <p className="pb-hours">
             Private Bank Client Services: Monday to Friday, 09:00 to 18:00 CET.
           </p>
-          <p className="pb-copy">© Barclays Bank (Suisse) SA. All rights reserved. · Not a real bank.</p>
+          <p className="pb-copy">© {new Date().getFullYear()} Barclays Bank (Suisse) SA. All rights reserved. · Not a real bank.</p>
         </div>
       </footer>
 
     </div>
   );
 }
-

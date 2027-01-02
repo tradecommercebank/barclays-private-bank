@@ -1,27 +1,28 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Icon, IconName } from '../../components/icons';
+import { Icon, type IconName } from '../../components/icons';
 import { BRAND } from '../../lib/brand';
 import CallbackLink from '../../components/CallbackRequestModal';
-import { authApi } from '../../lib/services';
+import { logout, useCurrentUser } from '../../lib/auth';
+import { clientById } from '../../lib/bankStore';
 
 const NAV: [string, IconName, string, string][] = [
   ['/dashboard', 'home', 'Account Summary', 'Summary'],
   ['/dashboard/transfer', 'transfer', 'Fund Transfer', 'Transfer'],
   ['/dashboard/transactions', 'history', 'Transaction History', 'History'],
+  ['/dashboard/profile', 'user', 'My Profile', 'Profile'],
   ['/dashboard/contact', 'phone', 'Contact Bank', 'Contact'],
 ];
 
-/**
- * Authenticated internet-banking shell: utility strip, brand header, left navigation,
- * routed content, and footer.
- */
-export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
+/** Signed-in client shell: utility strip, brand header, side navigation, routed content, footer. */
+export function DashboardLayout() {
   const navigate = useNavigate();
+  const user = useCurrentUser();
+  const client = clientById(user?.clientId);
+  const displayName = client ? `${client.title} ${client.firstName} ${client.lastName}`.trim() : user?.name ?? '';
 
-  async function handleLogout() {
-    await authApi.logout(); // Requirement 13.6
-    onLogout();
-    navigate('/', { replace: true }); // return to the public landing page
+  function handleLogout() {
+    logout();
+    navigate('/', { replace: true });
   }
 
   const today = new Date().toLocaleDateString('en-GB', {
@@ -40,18 +41,16 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
       <header className="brandbar">
         <div className="brandbar-inner">
           <div className="brand">
-            <img src="/favicon.svg" alt="" className="brand-mark" />
-            <span className="brand-name">
-              <strong>{BRAND.name}</strong>
-              <span>Internet Banking</span>
-            </span>
+            <img src="/logo.svg" alt={BRAND.name} className="brand-logo" />
+            <span className="brand-divider" aria-hidden="true" />
+            <span className="brand-sub">Internet Banking</span>
           </div>
           <div className="brandbar-user">
             <div className="who">
-              <strong>Welcome</strong>
-              <span>Personal Banking</span>
+              <strong>{client ? `Welcome back, ${client.firstName}` : displayName}</strong>
+              <span>{client ? client.segment : 'Private Banking'}</span>
             </div>
-            <button className="btn btn-secondary btn-sm" onClick={handleLogout}>Log Out</button>
+            <button className="btn btn-secondary btn-sm" onClick={handleLogout}>Log out</button>
           </div>
         </div>
       </header>
@@ -75,6 +74,9 @@ export function DashboardLayout({ onLogout }: { onLogout: () => void }) {
       <footer className="footer">
         <div className="footer-inner">
           <span>© {new Date().getFullYear()} {BRAND.name} · {BRAND.disclaimer}</span>
+          {client && (
+            <span>Relationship manager: {client.relationshipManager}</span>
+          )}
         </div>
       </footer>
     </div>

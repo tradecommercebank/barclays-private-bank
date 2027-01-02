@@ -110,7 +110,7 @@
   color: var(--text);
 }
 .table tbody tr:nth-child(even) { background: var(--surface-alt); }
-.table .num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .spinner {
   width: 14px; height: 14px;

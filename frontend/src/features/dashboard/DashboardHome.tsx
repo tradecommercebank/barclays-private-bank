@@ -1,54 +1,63 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Balance, Button, EmptyState, Money, Notice, Panel, Skeleton } from '../../components/ui';
-import { Account, accountApi } from '../../lib/services';
-import { accountNumber, CURRENCIES, dominantCurrency, totalsByCurrency } from '../../lib/accounts';
+import { Balance, Button, EmptyState, Money, Notice, Panel } from '../../components/ui';
+import { dominantCurrency, totalsByCurrency } from '../../lib/accounts';
+import { CURRENCIES, openAccount, transactionsForClient, useBank } from '../../lib/bankStore';
+import type { BankAccount } from '../../lib/bankStore';
+import { useCurrentUser } from '../../lib/auth';
 import { PageHeader } from './PageHeader';
 import { TransferForm } from './TransferForm';
 
-/**
- * Account summary (Requirement 14.1, 14.10): owned accounts with balances, an empty state,
- * and the fund-transfer panel.
- */
+/** Account summary: all of the client's accounts, balances and recent activity. */
 export function DashboardHome() {
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
+  const bank = useBank();
+  const user = useCurrentUser();
   const [picked, setPicked] = useState<string | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
 
-  const { data: accounts, isLoading, isError, refetch } = useQuery({
-    queryKey: ['accounts'],
-    queryFn: accountApi.list,
-  });
-  // Until the user picks one, follow the currency most of their accounts are held in.
-  const newCurrency = picked ?? dominantCurrency(accounts ?? []);
+  const client = bank.clients.find((c) => c.id === user?.clientId);
+  const accounts = client ? bank.accounts.filter((a) => a.clientId === client.id) : [];
+  const newCurrency = picked ?? dominantCurrency(accounts);
+  const recent = client ? transactionsForClient(client.id, 6) : [];
 
-  const openAccount = useMutation({
-    mutationFn: () => accountApi.open(newCurrency),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['accounts'] }),
-  });
+  if (!client) {
+    return (
+      <div className="stack">
+        <PageHeader crumb="Account Summary" title="Account Summary" subtitle="Your client record could not be found." />
+        <Panel><EmptyState icon="wallet" title="No client record" message="Contact the Private Bank so we can link your login to your records." /></Panel>
+      </div>
+    );
+  }
+
+  function handleOpenAccount() {
+    const account = openAccount(client!.id, newCurrency);
+    setOpened(account.name);
+  }
 
   return (
     <div className="stack">
       <PageHeader
         crumb="Account Summary"
-        title="Account Summary"
-        subtitle="Balances are derived in real time from the bank ledger."
+        title={`Welcome back, ${client.firstName}`}
+        subtitle="Your accounts, balances and recent activity at a glance."
         actions={(
           <div className="row">
-            <select className="select currency-select" value={newCurrency} disabled={isLoading}
-              onChange={(e) => setPicked(e.target.value)} aria-label="Currency for new account">
+            <select
+              className="select currency-select"
+              value={newCurrency}
+              onChange={(e) => setPicked(e.target.value)}
+              aria-label="Currency for new account"
+            >
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
-            <Button loading={openAccount.isPending} disabled={isLoading} onClick={() => openAccount.mutate()}>
-              + Open Account
-            </Button>
+            <Button onClick={handleOpenAccount}>Open account</Button>
           </div>
         )}
       />
-      {openAccount.isError && <Notice kind="error">The account could not be opened. Please try again.</Notice>}
+      {opened && <Notice kind="success">{opened} opened in {newCurrency}. It is ready to use.</Notice>}
 
-      {accounts && accounts.length > 0 && (
+      {accounts.length > 0 && (
         <div className="summary-strip">
           {totalsByCurrency(accounts).map(([currency, total]) => (
             <div className="summary-tile" key={currency}>
@@ -61,23 +70,20 @@ export function DashboardHome() {
 
       <div className="home-grid">
         <Panel
-          title="My Accounts"
-          actions={accounts && accounts.length > 0 ? (
-            <span className="muted">{accounts.length} account{accounts.length > 1 ? 's' : ''}</span>
+          title="My accounts"
+          actions={accounts.length > 0 ? (
+            <span className="muted">{accounts.length} account{accounts.length > 1 ? 's' : ''} · {client.segment}</span>
           ) : undefined}
         >
-          {isLoading && <Skeleton lines={6} label="Loading accounts" />}
-          {isError && (
-            <div className="stack">
-              <Notice kind="error">Your accounts could not be loaded.</Notice>
-              <Button variant="secondary" onClick={() => refetch()}>Try again</Button>
-            </div>
+          {accounts.length === 0 && (
+            <EmptyState
+              icon="wallet"
+              title="No accounts yet"
+              message="Your first account can be opened here. A private banker will confirm it with you."
+              action={<Button onClick={handleOpenAccount}>Open a {newCurrency} account</Button>}
+            />
           )}
-          {accounts && accounts.length === 0 && (
-            <EmptyState icon="wallet" title="No accounts yet" message="Open your first account to start banking."
-              action={<Button loading={openAccount.isPending} onClick={() => openAccount.mutate()}>Open a {newCurrency} account</Button>} />
-          )}
-          {accounts && accounts.length > 0 && (
+          {accounts.length > 0 && (
             <div className="acct-grid">
               {accounts.map((a) => (
                 <AccountCard key={a.id} account={a} onOpen={() => navigate(`/dashboard/accounts/${a.id}`)} />
@@ -86,42 +92,98 @@ export function DashboardHome() {
           )}
         </Panel>
 
-        {isLoading ? <Panel title="Fund Transfer"><Skeleton lines={6} /></Panel> : <TransferForm accounts={accounts ?? []} />}
+        {accounts.length >= 2
+          ? <TransferForm accounts={accounts} />
+          : (
+            <Panel title="Fund transfer">
+              <p className="muted">
+                You need two active accounts in the same currency to move money between them.
+                Open a second account and the transfer form will appear here.
+              </p>
+            </Panel>
+          )}
       </div>
+
+      <Panel
+        title="Recent activity"
+        bodyPad={false}
+        actions={(
+          <Button variant="secondary" size="sm" onClick={() => navigate('/dashboard/transactions')}>
+            View all activity
+          </Button>
+        )}
+      >
+        {recent.length === 0
+          ? <div className="panel-body"><p className="muted">No transactions yet. Entries appear here as soon as money moves.</p></div>
+          : (
+            <table className="table stack-mobile">
+              <thead>
+                <tr>
+                  <th>Date</th><th>Description</th><th>Account</th>
+                  <th className="num">Amount</th><th className="num">Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recent.map((tx) => {
+                  const account = bank.accounts.find((a) => a.id === tx.accountId);
+                  const credit = tx.direction === 'CREDIT';
+                  return (
+                    <tr key={tx.id}>
+                      <td data-label="Date" className="tnum">{new Date(tx.postedAt).toLocaleDateString('en-GB')}</td>
+                      <td data-label="Description">{tx.description}</td>
+                      <td data-label="Account">{account ? `${account.name} · ••${account.number.replace(/\D/g, '').slice(-4)}` : '—'}</td>
+                      <td data-label="Amount" className={`num ${credit ? 'money-positive' : 'money-negative'}`}>
+                        {credit ? '+' : '−'} <Money amount={tx.amount} currency={tx.currency} />
+                      </td>
+                      <td data-label="Balance" className="num"><Balance amount={tx.balanceAfter} currency={tx.currency} /></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+      </Panel>
     </div>
   );
 }
 
-function AccountCard({ account, onOpen }: { account: Account; onOpen: () => void }) {
-  const { amount } = account.availableBalance;
-  const overdrawn = Number(amount) < 0;
-  const limit = Number(account.overdraftLimit.amount);
+function AccountCard({ account, onOpen }: { account: BankAccount; onOpen: () => void }) {
+  const overdrawn = Number(account.balance) < 0;
+  const limit = Number(account.overdraftLimit);
   return (
-    <div className={`acct ${overdrawn ? 'acct-overdrawn' : ''}`} role="button" tabIndex={0} onClick={onOpen}
-      onKeyDown={(e) => e.key === 'Enter' && onOpen()}>
+    <div
+      className={`acct ${overdrawn ? 'acct-overdrawn' : ''} ${account.status === 'CLOSED' ? 'acct-closed' : ''}`}
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}
+      aria-label={`${account.name}, balance ${account.balance} ${account.currency}. Open statement.`}
+    >
       <div className="acct-top">
         <div>
-          <div className="acct-type">Savings · {account.currency}</div>
-          <div className="acct-no tnum">A/C {accountNumber(account.id)}</div>
+          <div className="acct-type">{account.type} · {account.currency}</div>
+          <div className="acct-name">{account.name}</div>
+          <div className="acct-no tnum">A/C {account.number}</div>
         </div>
         <span className={`badge ${account.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>
           {account.status}
         </span>
       </div>
       <div>
-        <div className="acct-bal-label">{overdrawn ? 'Overdrawn balance' : 'Available Balance'}</div>
-        <div className="acct-bal"><Balance amount={amount} currency={account.currency} /></div>
+        <div className="acct-bal-label">{overdrawn ? 'Overdrawn balance' : 'Available balance'}</div>
+        <div className="acct-bal"><Balance amount={account.balance} currency={account.currency} /></div>
       </div>
       <div className="acct-foot">
         <span>Overdraft limit</span>
-        <span className="tnum"><Money amount={account.overdraftLimit.amount} currency={account.currency} /></span>
+        <span className="tnum"><Money amount={account.overdraftLimit} currency={account.currency} /></span>
       </div>
       {overdrawn && (
         <div className="acct-foot">
           <span>Overdraft remaining</span>
-          <span className="tnum"><Money amount={(limit + Number(amount)).toFixed(2)} currency={account.currency} /></span>
+          <span className="tnum"><Money amount={(limit + Number(account.balance)).toFixed(2)} currency={account.currency} /></span>
         </div>
       )}
     </div>
   );
 }
+

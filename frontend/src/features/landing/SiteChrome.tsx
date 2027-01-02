@@ -10,7 +10,7 @@ const NAV = [
   ['Services', 'services'],
   ['Our experts', 'experts'],
   ['Digital banking', 'digital'],
-  ['Important information', 'info'],
+  ['Important information', 'important'],
 ] as const;
 
 const COLUMNS: [string, [string, string][]][] = [
@@ -18,7 +18,6 @@ const COLUMNS: [string, [string, string][]][] = [
     'Banking',
     [
       ['Log in', '/support-and-information/log-in'],
-      ['Enquire about an account', '/register'],
       ['Digital banking', '/#digital'],
     ],
   ],
@@ -34,7 +33,7 @@ const COLUMNS: [string, [string, string][]][] = [
     'Support',
     [
       ['Contact us', '/contact'],
-      ['Important information', '/#info'],
+      ['Important information', '/#important'],
     ],
   ],
 ];
@@ -45,7 +44,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     <>
       <div className="lp-utility">
         <div className="lp-container lp-utility-inner">
-          <span>{SWISS_ADDRESS[2]}</span>
+          <span className="lp-utility-addr">{SWISS_ADDRESS[1]}, {SWISS_ADDRESS[2]}</span>
           <Link to="/contact">Contact</Link>
         </div>
       </div>
@@ -86,6 +85,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               <p>
                 <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
               </p>
+              <p className="lp-foot-copy">
+                © {new Date().getFullYear()} {BRAND.name} · {BRAND.disclaimer}
+              </p>
             </div>
 
             {COLUMNS.map(([title, links]) => (
@@ -110,11 +112,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             <p>Investments can fall as well as rise in value. Your capital may be at risk.</p>
           </div>
 
-          <div className="lp-foot-bar">
-            <span>
-              © {new Date().getFullYear()} {BRAND.name} · {BRAND.disclaimer}
-            </span>
-          </div>
         </div>
       </footer>
     </>
