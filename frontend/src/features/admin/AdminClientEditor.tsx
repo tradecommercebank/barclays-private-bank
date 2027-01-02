@@ -27,6 +27,7 @@ import {
   type Direction,
   type RiskRating,
 } from '../../lib/bankStore';
+import { totalsByCurrency } from '../../lib/accounts';
 import { PageHeader } from '../dashboard/PageHeader';
 
 const EMPTY_CLIENT: ClientInput = {
@@ -131,7 +132,7 @@ export function AdminClientEditor() {
   function handleDelete() {
     if (!existing) return;
     deleteClient(existing.id);
-    navigate('/admin', { replace: true });
+    navigate('/admin/clients', { replace: true });
   }
 
   if (!isNew && !existing) {
@@ -143,7 +144,7 @@ export function AdminClientEditor() {
             icon="users"
             title="Client not found"
             message="This client record no longer exists in the browser's records."
-            action={<Button onClick={() => navigate('/admin')}>Back to clients</Button>}
+            action={<Button onClick={() => navigate('/admin/clients')}>Back to clients</Button>}
           />
         </Panel>
       </div>
@@ -151,6 +152,7 @@ export function AdminClientEditor() {
   }
 
   const fullTitle = existing ? [existing.title, existing.firstName, existing.lastName].filter(Boolean).join(' ') : 'New client';
+  const clientAccounts = existing ? bank.accounts.filter((a) => a.clientId === existing.id) : [];
 
   return (
     <div className="stack">
@@ -164,6 +166,21 @@ export function AdminClientEditor() {
           </span>
         ) : undefined}
       />
+
+      {existing && clientAccounts.length > 0 && (
+        <div className="summary-strip">
+          {totalsByCurrency(clientAccounts).map(([currency, total]) => (
+            <div className="summary-tile" key={currency}>
+              <span>Total held · {currency}</span>
+              <strong><Balance amount={total} currency={currency} /></strong>
+            </div>
+          ))}
+          <div className="summary-tile">
+            <span>Accounts</span>
+            <strong className="tnum">{clientAccounts.length}</strong>
+          </div>
+        </div>
+      )}
 
       <div className="admin-editor-grid">
         <form className="stack" onSubmit={handleSave} noValidate>
@@ -254,7 +271,7 @@ export function AdminClientEditor() {
 
           <div className="admin-actions">
             <Button type="submit">{existing ? 'Save changes' : 'Create client'}</Button>
-            <Button type="button" variant="secondary" onClick={() => navigate('/admin')}>Back to clients</Button>
+            <Button type="button" variant="secondary" onClick={() => navigate('/admin/clients')}>Back to clients</Button>
             {existing && !confirmDelete && (
               <Button type="button" variant="danger" onClick={() => setConfirmDelete(true)}>Delete client</Button>
             )}

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Icon, type IconName } from '../../components/icons';
 import { BRAND } from '../../lib/brand';
 import CallbackLink from '../../components/CallbackRequestModal';
@@ -13,16 +13,24 @@ const NAV: [string, IconName, string, string][] = [
   ['/dashboard/contact', 'phone', 'Contact Bank', 'Contact'],
 ];
 
+function readableYear(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : String(d.getFullYear());
+}
+
 /** Signed-in client shell: utility strip, brand header, side navigation, routed content, footer. */
 export function DashboardLayout() {
   const navigate = useNavigate();
   const user = useCurrentUser();
   const client = clientById(user?.clientId);
   const displayName = client ? `${client.title} ${client.firstName} ${client.lastName}`.trim() : user?.name ?? '';
+  const initials = client
+    ? `${client.firstName.charAt(0)}${(client.lastName.trim().split(/\s+/).pop() ?? '').charAt(0)}`.toUpperCase()
+    : '';
 
   function handleLogout() {
     logout();
-    navigate('/', { replace: true });
+    navigate('/login', { replace: true });
   }
 
   const today = new Date().toLocaleDateString('en-GB', {
@@ -57,6 +65,15 @@ export function DashboardLayout() {
 
       <div className="body-wrap">
         <nav className="sidebar" aria-label="Internet banking">
+          {client && (
+            <div className="sidebar-client">
+              <span className="sidebar-avatar" aria-hidden="true">{initials}</span>
+              <span className="sidebar-client-info">
+                <strong>{client.firstName} {client.lastName}</strong>
+                <span>{client.segment} · since {readableYear(client.clientSince)}</span>
+              </span>
+            </div>
+          )}
           <div className="sidebar-group-title">Main Menu</div>
           {NAV.map(([to, icon, label, short]) => (
             <NavLink key={to} to={to} end={to === '/dashboard'} className="nav-item">
@@ -64,6 +81,16 @@ export function DashboardLayout() {
               <span className="nav-long">{label}</span><span className="nav-short">{short}</span>
             </NavLink>
           ))}
+          <div className="sidebar-foot">
+            <strong>Need a hand?</strong>
+            <span>
+              {client?.relationshipManager
+                ? `Your relationship manager is ${client.relationshipManager}.`
+                : 'Your relationship team is here to help.'}
+            </span>
+            <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+            <Link to="/dashboard/contact">Request a callback</Link>
+          </div>
         </nav>
 
         <main className="content">

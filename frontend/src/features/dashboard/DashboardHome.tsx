@@ -1,14 +1,30 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Balance, Button, EmptyState, Money, Notice, Panel } from '../../components/ui';
+import { Icon, type IconName } from '../../components/icons';
 import { dominantCurrency, totalsByCurrency } from '../../lib/accounts';
 import { CURRENCIES, openAccount, transactionsForClient, useBank } from '../../lib/bankStore';
 import type { BankAccount } from '../../lib/bankStore';
 import { useCurrentUser } from '../../lib/auth';
+import { BRAND } from '../../lib/brand';
 import { PageHeader } from './PageHeader';
 import { TransferForm } from './TransferForm';
 
-/** Account summary: all of the client's accounts, balances and recent activity. */
+const QUICK: [string, IconName, string, string][] = [
+  ['/dashboard/transfer', 'transfer', 'Transfer money', 'Between your own accounts'],
+  ['/dashboard/transactions', 'history', 'Statements & history', 'Every entry with running balance'],
+  ['/dashboard/contact', 'phone', 'Contact your banker', 'Request a callback'],
+];
+
+function readableDate(iso: string): string {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/** Account summary: all of the client's accounts, balances, quick actions and recent activity. */
 export function DashboardHome() {
   const navigate = useNavigate();
   const bank = useBank();
@@ -67,6 +83,15 @@ export function DashboardHome() {
           ))}
         </div>
       )}
+
+      <nav className="quick-bar" aria-label="Quick actions">
+        {QUICK.map(([to, icon, label, hint]) => (
+          <Link className="quick-action" to={to} key={to}>
+            <Icon name={icon} size={20} />
+            <span>{label}<small>{hint}</small></span>
+          </Link>
+        ))}
+      </nav>
 
       <div className="home-grid">
         <Panel
@@ -143,6 +168,40 @@ export function DashboardHome() {
             </table>
           )}
       </Panel>
+
+      <div className="home-bottom-grid">
+        <Panel title="Your relationship team">
+          <dl className="kv">
+            <dt>Relationship manager</dt><dd>{client.relationshipManager || 'Client Services'}</dd>
+            <dt>Service</dt><dd>{client.segment}</dd>
+            <dt>Client since</dt><dd>{readableDate(client.clientSince)}</dd>
+          </dl>
+          <p className="muted" style={{ margin: 'var(--space-4) 0 0' }}>
+            Client Services is here Monday to Friday, 09:00 to 18:00 CET.
+          </p>
+          <div className="row" style={{ marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
+            <Link className="btn btn-primary btn-sm" to="/dashboard/contact">Request a callback</Link>
+            <a className="btn btn-secondary btn-sm" href={`mailto:${BRAND.email}`}>Email Client Services</a>
+          </div>
+        </Panel>
+
+        <Panel
+          title="Profile summary"
+          actions={<Link className="muted-link" to="/dashboard/profile">View profile</Link>}
+        >
+          <dl className="kv">
+            <dt>Full name</dt><dd>{[client.title, client.firstName, client.lastName].filter(Boolean).join(' ')}</dd>
+            <dt>Email</dt><dd>{client.email || '—'}</dd>
+            <dt>Phone</dt><dd className="tnum">{client.phone || '—'}</dd>
+            <dt>Status</dt>
+            <dd>
+              <span className={`badge ${client.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>
+                {client.status}
+              </span>
+            </dd>
+          </dl>
+        </Panel>
+      </div>
     </div>
   );
 }
@@ -183,7 +242,7 @@ function AccountCard({ account, onOpen }: { account: BankAccount; onOpen: () => 
           <span className="tnum"><Money amount={(limit + Number(account.balance)).toFixed(2)} currency={account.currency} /></span>
         </div>
       )}
+      <div className="acct-view">View statement →</div>
     </div>
   );
 }
-

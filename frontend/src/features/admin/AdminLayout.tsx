@@ -5,7 +5,8 @@ import { logout, useCurrentUser } from '../../lib/auth';
 import { useBank } from '../../lib/bankStore';
 
 const NAV: [string, IconName, string, string][] = [
-  ['/admin', 'users', 'Clients', 'Clients'],
+  ['/admin', 'home', 'Overview', 'Overview'],
+  ['/admin/clients', 'users', 'Clients', 'Clients'],
   ['/admin/callbacks', 'phone', 'Call-back requests', 'Call-backs'],
 ];
 
@@ -17,7 +18,7 @@ export function AdminLayout() {
 
   function handleLogout() {
     logout();
-    navigate('/', { replace: true });
+    navigate('/login', { replace: true });
   }
 
   const today = new Date().toLocaleDateString('en-GB', {
@@ -55,12 +56,16 @@ export function AdminLayout() {
         <nav className="sidebar sidebar-admin" aria-label="Administration">
           <div className="sidebar-group-title">Records</div>
           {NAV.map(([to, icon, label, short]) => (
-            <NavLink key={to} to={to} end className="nav-item">
+            <NavLink key={to} to={to} end={to === '/admin'} className="nav-item">
               <Icon name={icon} size={18} />
               <span className="nav-long">{label}</span><span className="nav-short">{short}</span>
               {to === '/admin/callbacks' && pending > 0 && <span className="nav-count">{pending}</span>}
             </NavLink>
           ))}
+          <div className="sidebar-foot">
+            <strong>Administration</strong>
+            <span>Changes to client records, accounts and requests are saved in this browser as you go.</span>
+          </div>
         </nav>
 
         <main className="content">

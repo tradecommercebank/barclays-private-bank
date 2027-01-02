@@ -14,6 +14,7 @@ import { ProfilePage } from './features/dashboard/ProfilePage';
 import { DashboardContactPage } from './features/contact/ContactPage';
 import { PublicContactPage } from './features/contact/PublicContactPage';
 import { AdminLayout } from './features/admin/AdminLayout';
+import { AdminOverview } from './features/admin/AdminOverview';
 import { AdminClients } from './features/admin/AdminClients';
 import { AdminClientEditor } from './features/admin/AdminClientEditor';
 import { AdminCallbacks } from './features/admin/AdminCallbacks';
@@ -29,7 +30,8 @@ const TITLES: [RegExp, string][] = [
   [/^\/dashboard\/profile$/, 'My profile · Private Bank online'],
   [/^\/dashboard\/contact$/, 'Contact the bank · Private Bank online'],
   [/^\/dashboard\/accounts\//, 'Account statement · Private Bank online'],
-  [/^\/admin$/, 'Clients · Private Bank administration'],
+  [/^\/admin$/, 'Overview · Private Bank administration'],
+  [/^\/admin\/clients$/, 'Clients · Private Bank administration'],
   [/^\/admin\/clients\/new$/, 'New client · Private Bank administration'],
   [/^\/admin\/clients\//, 'Client record · Private Bank administration'],
   [/^\/admin\/callbacks$/, 'Call-back requests · Private Bank administration'],
@@ -95,7 +97,8 @@ export function App() {
             </RequireRole>
           )}
         >
-          <Route index element={<AdminClients />} />
+          <Route index element={<AdminOverview />} />
+          <Route path="clients" element={<AdminClients />} />
           <Route path="clients/new" element={<AdminClientEditor />} />
           <Route path="clients/:clientId" element={<AdminClientEditor />} />
           <Route path="callbacks" element={<AdminCallbacks />} />

@@ -44,7 +44,8 @@ matched without spaces, so `4011827742` works too.
 - **Client dashboard** (`/dashboard`): account summary with balances per currency, recent
   activity, fund transfers between own accounts in the same currency (with validation and
   references), transaction history per account with running balance, profile and contact.
-- **Administration** (`/admin`): client records with full read/write (create, edit, delete),
+- **Administration** (`/admin`): an overview with totals, clients, open call-backs and
+  recent transactions; client records with full read/write (create, edit, delete),
   accounts (add, edit, close, delete; a balance change posts a "Balance adjustment" entry),
   posting a single credit or debit, online banking account number and password generation,
   and call-back requests sent from the contact form (mark handled or remove).
