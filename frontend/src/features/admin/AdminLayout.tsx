@@ -23,7 +23,7 @@ export function AdminLayout() {
   const today = new Date().toLocaleDateString('en-GB', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
   });
-  const pending = bank.callbacks.length;
+  const pending = bank.callbacks.filter((c) => !c.handled).length;
 
   return (
     <div className="app-shell">

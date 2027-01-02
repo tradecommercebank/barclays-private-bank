@@ -48,6 +48,7 @@ export function LoginPage() {
   return (
     <div className="login-wrap">
       <main className="login-main">
+        <h1 className="sr-only">Private Bank online sign in</h1>
         <div className="login-card">
           <Link to="/" className="login-logo" aria-label={`${BRAND.name} home`}>
             <img src="/logo-dark.svg" alt={BRAND.name} />

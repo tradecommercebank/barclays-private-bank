@@ -332,3 +332,9 @@
   .table.stack-mobile td.cell-action { text-align: left; padding-top: var(--space-2); }
   .table.stack-mobile td.cell-action::before { content: none; }
 }
+
+/* Call-back handling in admin */
+.cb-done { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--text-strong); cursor: pointer; white-space: nowrap; }
+.cb-done input { width: 18px; height: 18px; accent-color: var(--brand); cursor: pointer; }
+.row-handled td { color: var(--text-muted); }
+.row-handled td strong { font-weight: 500; }

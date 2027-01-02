@@ -10,7 +10,9 @@ import {
   credentialsForClient,
   deleteAccount,
   deleteClient,
+  generateLoginId,
   generatePassword,
+  postTransaction,
   saveClient,
   transactionsForClient,
   updateAccount,
@@ -22,6 +24,7 @@ import {
   type ClientInput,
   type ClientRecord,
   type ClientStatus,
+  type Direction,
   type RiskRating,
 } from '../../lib/bankStore';
 import { PageHeader } from '../dashboard/PageHeader';
@@ -295,6 +298,7 @@ function AccountsPanel({ clientId }: { clientId: string }) {
   const bank = useBank();
   const accounts = bank.accounts.filter((a) => a.clientId === clientId);
   const [editing, setEditing] = useState<string | 'new' | null>(null);
+  const [posting, setPosting] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
 
   return (
@@ -323,6 +327,9 @@ function AccountsPanel({ clientId }: { clientId: string }) {
                   <span className={`badge ${a.status === 'ACTIVE' ? 'badge-active' : 'badge-closed'}`}>{a.status}</span>
                 </div>
                 <div className="admin-account-bal"><Balance amount={a.balance} currency={a.currency} /></div>
+                {posting === a.id && (
+                  <TransactionForm account={a} onDone={() => setPosting(null)} />
+                )}
                 {deleting === a.id ? (
                   <div className="confirm-bar confirm-inline">
                     <span>Delete this account and its transactions?</span>
@@ -332,9 +339,10 @@ function AccountsPanel({ clientId }: { clientId: string }) {
                     </div>
                   </div>
                 ) : (
-                  <div className="row">
-                    <Button size="sm" variant="secondary" onClick={() => { setEditing(a.id); setDeleting(null); }}>Edit</Button>
-                    <Button size="sm" variant="secondary" onClick={() => setDeleting(a.id)}>Delete</Button>
+                  <div className="admin-actions">
+                    <Button size="sm" variant="secondary" onClick={() => { setEditing(a.id); setDeleting(null); setPosting(null); }}>Edit</Button>
+                    <Button size="sm" variant="secondary" onClick={() => { setPosting(posting === a.id ? null : a.id); setDeleting(null); }}>Add entry</Button>
+                    <Button size="sm" variant="secondary" onClick={() => { setDeleting(a.id); setPosting(null); }}>Delete</Button>
                   </div>
                 )}
               </>
@@ -422,6 +430,66 @@ function AccountForm({ clientId, account, onDone }: {
   );
 }
 
+function TransactionForm({ account, onDone }: { account: BankAccount; onDone: () => void }) {
+  const [description, setDescription] = useState('');
+  const [direction, setDirection] = useState<Direction>('CREDIT');
+  const [amount, setAmount] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  function submit(ev: FormEvent) {
+    ev.preventDefault();
+    const result = postTransaction(account.id, { description, direction, amount });
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+    onDone();
+  }
+
+  return (
+    <form className="stack" onSubmit={submit} noValidate style={{ gap: 'var(--space-3)' }}>
+      <div className="form-grid">
+        <Field id={`tx-desc-${account.id}`} label="Description" span>
+          <input
+            id={`tx-desc-${account.id}`}
+            className="input"
+            type="text"
+            placeholder="e.g. Annual custody fee"
+            value={description}
+            onChange={(e) => { setDescription(e.target.value); setError(null); }}
+          />
+        </Field>
+        <Field id={`tx-dir-${account.id}`} label="Direction">
+          <select
+            id={`tx-dir-${account.id}`}
+            className="select"
+            value={direction}
+            onChange={(e) => setDirection(e.target.value as Direction)}
+          >
+            <option value="CREDIT">Credit (money in)</option>
+            <option value="DEBIT">Debit (money out)</option>
+          </select>
+        </Field>
+        <Field id={`tx-amt-${account.id}`} label={`Amount (${account.currency})`}>
+          <input
+            id={`tx-amt-${account.id}`}
+            className="input tnum"
+            inputMode="decimal"
+            placeholder="0.00"
+            value={amount}
+            onChange={(e) => { setAmount(e.target.value); setError(null); }}
+          />
+        </Field>
+      </div>
+      {error && <Notice kind="error">{error}</Notice>}
+      <div className="row">
+        <Button type="submit" size="sm">Post entry</Button>
+        <Button type="button" size="sm" variant="secondary" onClick={onDone}>Cancel</Button>
+      </div>
+    </form>
+  );
+}
+
 /* ---------- online banking access ---------- */
 
 function CredentialsPanel({ clientId }: { clientId: string }) {
@@ -459,13 +527,23 @@ function CredentialsPanel({ clientId }: { clientId: string }) {
           The client signs in with this account number and password. Share both with them directly.
         </p>
         <Field id="login-number" label="Account number for sign-in">
-          <input
-            id="login-number"
-            className="input tnum"
-            type="text"
-            value={loginId}
-            onChange={(e) => { setLoginId(e.target.value); setSaved(false); setError(null); }}
-          />
+          <div className="row cred-row">
+            <input
+              id="login-number"
+              className="input tnum"
+              type="text"
+              value={loginId}
+              onChange={(e) => { setLoginId(e.target.value); setSaved(false); setError(null); }}
+            />
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => { setLoginId(generateLoginId()); setSaved(false); setError(null); }}
+            >
+              Generate
+            </Button>
+          </div>
         </Field>
         <Field id="login-password" label="Password">
           <div className="row cred-row">

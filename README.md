@@ -44,9 +44,10 @@ matched without spaces, so `4011827742` works too.
 - **Client dashboard** (`/dashboard`): account summary with balances per currency, recent
   activity, fund transfers between own accounts in the same currency (with validation and
   references), transaction history per account with running balance, profile and contact.
-- **Administration** (`/admin`): client records with full read/write, accounts (add, edit,
-  close, delete — a balance change posts a "Balance adjustment" entry), online banking
-  account number and password generation, and call-back requests sent from the contact form.
+- **Administration** (`/admin`): client records with full read/write (create, edit, delete),
+  accounts (add, edit, close, delete; a balance change posts a "Balance adjustment" entry),
+  posting a single credit or debit, online banking account number and password generation,
+  and call-back requests sent from the contact form (mark handled or remove).
 
 Links to destinations outside this site were removed; they still look like buttons or links of
 the real site but deliberately go nowhere. All working links stay inside the app.
@@ -80,9 +81,8 @@ frontend/
 
 `backend/` still contains the original Java 21 / Spring Boot ledger-core banking engine
 (double-entry ledger, transfers, JWT auth, PostgreSQL). The frontend no longer calls it. Its
-old deployment guide (`DEPLOYMENT.md`), docker-compose and Render blueprint are kept for
-reference; the frontend's `vercel.json` still rewrites `/api` to the old Render service but
-nothing depends on it. Backend environment variables, if ever run: `DB_URL`, `DB_USERNAME`,
+deployment notes, docker-compose and Render blueprint are kept for reference; the frontend
+does not call it. Backend environment variables, if ever run: `DB_URL`, `DB_USERNAME`,
 `DB_PASSWORD`, `CORS_ORIGINS`, `SEED_ENABLED`.
 
 Released under the MIT License. See [`LICENSE`](LICENSE).

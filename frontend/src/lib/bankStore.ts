@@ -80,6 +80,7 @@ export interface CallbackRequest {
   bestTime: string;
   notes: string;
   createdAt: string;
+  handled: boolean;
 }
 
 export interface BankDB {
@@ -305,7 +306,7 @@ function load(): BankDB {
           accounts: parsed.accounts ?? [],
           transactions: parsed.transactions ?? [],
           users: parsed.users ?? [],
-          callbacks: parsed.callbacks ?? [],
+          callbacks: (parsed.callbacks ?? []).map((c) => ({ ...c, handled: Boolean(c.handled) })),
         };
       }
     }
@@ -363,17 +364,21 @@ export function accountsForClient(clientId: string): BankAccount[] {
   return getDB().accounts.filter((a) => a.clientId === clientId);
 }
 
+/** Newest first; entries posted in the same moment keep newest-inserted first. */
+function newestFirst(entries: BankTransaction[]): BankTransaction[] {
+  return entries
+    .map((tx, index) => ({ tx, index }))
+    .sort((a, b) => b.tx.postedAt.localeCompare(a.tx.postedAt) || b.index - a.index)
+    .map(({ tx }) => tx);
+}
+
 export function transactionsForAccount(accountId: string): BankTransaction[] {
-  return getDB()
-    .transactions.filter((t) => t.accountId === accountId)
-    .sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+  return newestFirst(getDB().transactions.filter((t) => t.accountId === accountId));
 }
 
 export function transactionsForClient(clientId: string, limit?: number): BankTransaction[] {
   const accountIds = new Set(getDB().accounts.filter((a) => a.clientId === clientId).map((a) => a.id));
-  const all = getDB()
-    .transactions.filter((t) => accountIds.has(t.accountId))
-    .sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+  const all = newestFirst(getDB().transactions.filter((t) => accountIds.has(t.accountId)));
   return typeof limit === 'number' ? all.slice(0, limit) : all;
 }
 
@@ -488,6 +493,48 @@ export function transfer(fromId: string, toId: string, amountInput: string): Tra
   return { ok: true, reference };
 }
 
+export type PostingResult = { ok: true; reference: string } | { ok: false; message: string };
+
+/** Posts a single credit or debit to an account (administration). */
+export function postTransaction(
+  accountId: string,
+  input: { description: string; direction: Direction; amount: string },
+): PostingResult {
+  const current = getDB();
+  const account = current.accounts.find((a) => a.id === accountId);
+  if (!account) return { ok: false, message: 'Account not found.' };
+  const description = input.description.trim();
+  if (!description) return { ok: false, message: 'Enter a description for the entry.' };
+  const amount = input.amount.trim();
+  if (!isValidAmount(amount) || toMinor(amount) <= 0) {
+    return { ok: false, message: 'Enter an amount greater than zero, with up to two decimal places.' };
+  }
+  const minor = toMinor(amount);
+  const currentMinor = toMinor(account.balance);
+  const available = currentMinor + toMinor(account.overdraftLimit);
+  if (input.direction === 'DEBIT' && minor > available) {
+    return { ok: false, message: 'The account does not have enough available balance for this debit.' };
+  }
+  const delta = input.direction === 'CREDIT' ? minor : -minor;
+  const after = fromMinor(currentMinor + delta);
+  const reference = `ADM-${randomToken(5)}`;
+  const entry: BankTransaction = {
+    id: newId('tx'),
+    accountId: account.id,
+    clientId: account.clientId,
+    postedAt: new Date().toISOString(),
+    description,
+    reference,
+    direction: input.direction,
+    amount: fromMinor(minor),
+    currency: account.currency,
+    balanceAfter: after,
+  };
+  const accounts = current.accounts.map((a) => (a.id === account.id ? { ...a, balance: after } : a));
+  commit({ ...current, accounts, transactions: [...current.transactions, entry] });
+  return { ok: true, reference };
+}
+
 /* ---------- contact / call-back requests ---------- */
 
 export function addCallback(input: { name: string; phone: string; bestTime: string; notes: string }): string {
@@ -500,9 +547,27 @@ export function addCallback(input: { name: string; phone: string; bestTime: stri
     bestTime: input.bestTime,
     notes: input.notes.trim(),
     createdAt: new Date().toISOString(),
+    handled: false,
   };
   commit({ ...current, callbacks: [request, ...current.callbacks] });
   return reference;
+}
+
+export function listCallbacks(): CallbackRequest[] {
+  return getDB().callbacks;
+}
+
+export function setCallbackHandled(id: string, handled: boolean): void {
+  const current = getDB();
+  commit({
+    ...current,
+    callbacks: current.callbacks.map((c) => (c.id === id ? { ...c, handled } : c)),
+  });
+}
+
+export function deleteCallback(id: string): void {
+  const current = getDB();
+  commit({ ...current, callbacks: current.callbacks.filter((c) => c.id !== id) });
 }
 
 /* ---------- client record CRUD (admin) ---------- */
@@ -522,6 +587,11 @@ function nextLoginId(): string {
     if (!used.has(normaliseLogin(candidate))) return candidate;
   }
   return `40 ${String(1000 + Math.floor(Math.random() * 8999))} ${String(1000 + Math.floor(Math.random() * 8999))}`;
+}
+
+/** Generates a fresh account number-style sign-in for online banking. */
+export function generateLoginId(): string {
+  return nextLoginId();
 }
 
 /** New clients get an online-banking account number and password the admin can hand over. */

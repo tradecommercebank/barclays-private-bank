@@ -57,7 +57,7 @@ function RequireRole({ role, children }: { role: 'CLIENT' | 'ADMIN'; children: R
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Landing />} />

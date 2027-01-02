@@ -1,83 +1,51 @@
 # Deployment Guide
 
-This project deploys as three managed pieces:
+The site is a static single-page app (React + Vite) in `frontend/`. There is no database or
+API to deploy, and no environment variables are needed. Data (clients, accounts, transactions,
+sessions) lives in each visitor's browser localStorage and is seeded on first visit.
 
-| Component | Platform | What it runs |
-|-----------|----------|--------------|
-| Database | **Neon** | Serverless PostgreSQL 16 |
-| Backend API | **Render** | Spring Boot service (Docker) |
-| Frontend | **Vercel** | React/Vite static site, proxying `/api` to Render |
+## Build
 
-The frontend calls the backend through a same-origin Vercel rewrite (`/api/* → Render`), so
-there is no cross-origin/CORS complexity and the browser only ever talks to the Vercel domain.
+```bash
+cd frontend
+npm install
+npm run build      # outputs frontend/dist
+```
 
----
+## Host it
 
-## 1. Database — Neon
+Any static host works. `frontend/vercel.json` is ready for Vercel:
 
-1. Create a project at https://neon.tech and a database named `ledgercore`.
-2. From **Connection Details**, copy the host, role (user), and password.
-3. Build the JDBC URL (note `sslmode=require`):
-   ```
-   jdbc:postgresql://<your-host>.neon.tech/ledgercore?sslmode=require
-   ```
-   Keep the username and password handy for Render.
+1. Push the repository to GitHub.
+2. In Vercel: **Add New → Project**, import the repository, and set the **Root Directory**
+   to `frontend`. Vercel picks up the Vite framework, build command and `dist` output.
+3. Deploy. The rewrite sends every non-asset path to `index.html`, so routes such as `/login`,
+   `/dashboard` and `/admin` work on refresh and direct links.
 
-> Single-role note: on Neon the app connects as the database owner, so the optional
-> least-privilege `ledger_app` grants (migration `V3`) are skipped automatically. The
-> append-only guarantee for the ledger and audit log is still enforced in the application
-> layer (repositories expose insert + read only).
-
-## 2. Backend — Render
-
-The repository ships a Render Blueprint (`render.yaml`) and a `backend/Dockerfile`.
-
-1. Push this repo to GitHub (already done).
-2. In Render: **New → Blueprint**, select the repo. Render reads `render.yaml` and creates the
-   `ledger-core-banking-api` web service.
-3. Set the service environment variables (marked `sync: false`):
-   - `DB_URL` → the Neon JDBC URL from step 1
-   - `DB_USERNAME` → Neon role
-   - `DB_PASSWORD` → Neon password
-   - `CORS_ORIGINS` → your Vercel URL (e.g. `https://ledger-core-banking.vercel.app`)
-   - `SEED_ENABLED` → `true` for the first deploy to create demo data, then change to `false`
-     and redeploy.
-4. Deploy. Render builds the Docker image, Flyway runs the migrations on first boot, and the
-   health check hits `/actuator/health`.
-5. Copy the service URL, e.g. `https://ledger-core-banking-api.onrender.com`.
-
-> Free plan: the service sleeps after inactivity, so the first request after idle can take
-> ~30–60s (cold start). Neon free compute also auto-suspends similarly.
-
-## 3. Frontend — Vercel
-
-1. Edit `frontend/vercel.json` and replace `REPLACE-WITH-RENDER-HOST.onrender.com` with your
-   actual Render host from step 2 (keep the `https://` and `/api/:path*`).
-2. In Vercel: **Add New → Project**, import the repo, and set the **Root Directory** to
-   `frontend`. The framework (Vite), build command, and output directory are picked up from
-   `vercel.json`.
-3. Deploy. Vercel serves the SPA and rewrites `/api/*` to the Render backend.
-4. Open the Vercel URL and sign in.
-
-If you changed the Vercel domain, update `CORS_ORIGINS` on Render to match (only needed if you
-ever switch the frontend to call the backend directly instead of via the rewrite).
-
----
+For Netlify, Cloudflare Pages or another host use build command `npm run build`, publish
+directory `dist`, and add an SPA fallback rewriting all paths to `/index.html`.
 
 ## Local development
 
 ```bash
-docker compose up --build      # full stack on :5173 (web), :8080 (api), :5432 (db)
+cd frontend
+npm run dev        # http://localhost:5173
+npm test           # unit tests
 ```
 
-See [`README.md`](README.md) for running services individually and for testing.
+From the repository root, `nomask.json` runs `npm --prefix frontend run dev` on port 5173.
 
-## Environment variable reference (backend)
+## Sign-in details
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `DB_URL` | yes | JDBC URL to PostgreSQL (`sslmode=require` for Neon) |
-| `DB_USERNAME` / `DB_PASSWORD` | yes | Database credentials |
-| `PORT` | auto | Injected by Render; the app binds to it |
-| `CORS_ORIGINS` | recommended | Allowed browser origin(s), comma-separated |
-| `SEED_ENABLED` | no | `true` seeds a demo admin + customer once (default `false`) |
+| Role | Account number | Password |
+|------|----------------|----------|
+| Client — David S. Cook | `40 1182 7742` | `cook2027` |
+| Administrator | `ADMIN-01` | `admin2027` |
+
+They are also shown on the sign-in page. "Reset" for the demo means clearing the site's
+browser data, which restores the seeded client records.
+
+## Legacy backend
+
+`backend/` (Java 21 / Spring Boot / PostgreSQL ledger-core engine) and `docker-compose.yml`,
+`render.yaml` are kept for reference only; the frontend no longer calls the API.
